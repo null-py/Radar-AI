@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Compara el precio y la duración de tu alquiler de vehículo.">
+  <title>Radar AI · Alquiler de vehículos</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap topline">
+      <a class="brand" href="/" aria-label="Radar AI · inicio"><span class="brand-mark" aria-hidden="true"></span> Radar<span>AI</span></a>
+      <button class="button button-outline" id="new-search" type="button"><span aria-hidden="true">＋</span> Nueva búsqueda</button>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <p id="loading" role="status">Cargando la comparación…</p>
+    <section id="results" hidden aria-labelledby="results-title"></section>
+    <section id="search" hidden aria-labelledby="search-title">
+      <button class="text-button" id="return-results" type="button">← Volver a resultados</button>
+      <h1 id="search-title" tabindex="-1">Nueva búsqueda</h1>
+      <form id="search-form">
+        <fieldset>
+          <legend>Recogida</legend>
+          <label>Aeropuerto<select name="pickup_airport"><option value="VCE">Venecia · Aeropuerto Marco Polo (VCE)</option></select></label>
+          <div class="pair"><label>Fecha<input type="date" required name="pickup_date" value="2026-12-20"></label><label>Hora<input type="time" required name="pickup_time" value="12:00"></label></div>
+        </fieldset>
+        <fieldset>
+          <legend>Devolución</legend>
+          <label>Aeropuerto<select name="dropoff_airport"><option value="VCE">Venecia · Aeropuerto Marco Polo (VCE)</option></select></label>
+          <div class="pair"><label>Última fecha posible<input type="date" required name="dropoff_date" value="2027-01-20"></label><label>Hora<input type="time" required name="dropoff_time" value="12:00"></label></div>
+        </fieldset>
+        <fieldset>
+          <legend>Conductor y vehículo</legend>
+          <div class="pair"><label>Edad del conductor<input type="number" name="driver_age" min="30" max="70" required placeholder="30 a 70 años"></label>
+          <label>País desde el que buscas<select name="country_code" required><option value="">Seleccionar</option><option value="DO">República Dominicana</option><option value="US">Estados Unidos</option><option value="IT">Italia</option><option value="ES">España</option><option value="MX">México</option><option value="CA">Canadá</option><option value="GB">Reino Unido</option></select></label></div>
+          <div class="pair"><label>Transmisión<input value="Automática" readonly></label><label>Preferencia de vehículo<select name="category"><option value="any">Cualquier categoría</option><option value="compact">Compacto</option><option value="economy">Económico</option><option value="suv">SUV</option></select></label></div>
+          <label>¿Cuántos días necesitas? <span class="muted">(opcional)</span><input type="number" min="1" max="31" name="needed_days"></label>
+        </fieldset>
+        <fieldset>
+          <legend>Condiciones del alquiler</legend>
+          <div class="pair"><label>Cancelación<input value="Gratuita" readonly></label><label>Forma de pago<input value="Al recoger el vehículo" readonly></label></div>
+          <p class="muted">Comparamos hasta 31 fechas de devolución en USD. La preferencia de vehículo admite otras categorías.</p>
+        </fieldset>
+        <div class="form-actions">
+          <p id="form-status" role="status" class="muted"></p>
+          <button class="button button-primary" id="submit" type="submit">Buscar vehículos <span aria-hidden="true">↗</span></button>
+          <button class="text-button" id="show-demo" type="button">Ver ejemplo simulado</button>
+        </div>
+      </form>
+    </section>
+    <section id="detail" hidden aria-labelledby="detail-title"></section>
+  </main>
+  <footer><div class="wrap footerline"><span>Radar AI</span><span>Comparación de alquileres</span></div></footer>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Radar AI</title>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <header>
+    <span class="brand"><i aria-hidden="true"></i> Radar AI</span>
+    <span id="connection">Conectando…</span>
+  </header>
+  <main>
+    <h1>Capturas de Radar</h1>
+    <dl class="counts">
+      <div><dt>Búsquedas</dt><dd id="searches">0</dd></div>
+      <div><dt>Ofertas visibles</dt><dd id="offers">0</dd></div>
+      <div id="vehicle-count" hidden><dt>Fichas públicas</dt><dd id="vehicles">0</dd></div>
+    </dl>
+    <ol id="captures" aria-label="Búsquedas enviadas"></ol>
+    <ul id="vehicle-list" aria-label="Fichas públicas enviadas"></ul>
+    <p id="last-capture" class="hint" hidden></p>
+    <div class="actions">
+      <button type="button" id="send" disabled>Enviar página</button>
+      <button type="button" id="finish" disabled>Finalizar recopilación y analizar</button>
+      <button type="button" id="new" hidden>Nueva sesión</button>
+    </div>
+    <details id="expedia-form">
+      <summary>Importar texto de Expedia</summary>
+      <form id="manual-capture">
+        <label for="manual-search">Datos de la búsqueda</label>
+        <textarea id="manual-search" rows="5" maxlength="4000" required></textarea>
+        <label for="manual-offers">Texto de las tarifas</label>
+        <textarea id="manual-offers" rows="7" maxlength="1210000" required></textarea>
+        <p class="hint">Separa las tarifas con una línea que contenga tres guiones (---). Usa solo datos visibles de la búsqueda y del detalle de cada tarifa.</p>
+        <button id="manual-send" type="submit" disabled>Guardar captura manual</button>
+      </form>
+    </details>
+    <p id="message" role="status" aria-live="polite"></p>
+    <section id="analysis" aria-labelledby="analysis-title" hidden>
+      <h2 id="analysis-title">Análisis de la sesión</h2>
+      <button id="copy-session" type="button">Copiar referencia para el chat</button>
+      <input id="session-reference" aria-label="Referencia para el chat" readonly hidden>
+      <div id="vehicle-analysis"></div>
+      <div id="rankings"></div>
+    </section>
+    <nav class="sources" aria-label="Páginas compatibles">
+      <a href="https://www.fueleconomy.gov/feg/noframes/48494.shtml" target="_blank" rel="noreferrer">Abrir ficha pública ↗</a>
+      <a href="http://127.0.0.1:8766/radar-demo" target="_blank" rel="noreferrer">Abrir demo de alquileres ↗</a>
+    </nav>
+  </main>
+</body>
+</html>

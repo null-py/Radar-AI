@@ -1,0 +1,73 @@
+{
+  "schema_version": "2.0.0",
+  "search_id": "RAD-SEARCH-VCE-20261220",
+  "source": {
+    "provider": "expedia",
+    "mode": "authorized_api",
+    "currency": "USD",
+    "language": "en-US",
+    "country_code": "US"
+  },
+  "itinerary": {
+    "pickup": {
+      "name": "Venice Marco Polo Airport",
+      "airport_code": "VCE",
+      "location_id": "4539222",
+      "coordinates": [
+        45.504621,
+        12.340189
+      ],
+      "date_time": "2026-12-20T12:00:00+01:00",
+      "timezone": "Europe/Rome"
+    },
+    "dropoff": {
+      "name": "Venice Marco Polo Airport",
+      "airport_code": "VCE",
+      "location_id": "4539222",
+      "coordinates": [
+        45.504621,
+        12.340189
+      ],
+      "date_time": "2026-12-27T12:00:00+01:00",
+      "timezone": "Europe/Rome"
+    },
+    "driver_age": 40
+  },
+  "requirements": {
+    "transmission": "automatic",
+    "cancellation": {
+      "required": true,
+      "free": true
+    },
+    "payment": {
+      "required": true,
+      "timing": "at_pickup",
+      "mandatory_prepayment": false
+    },
+    "availability": true,
+    "currency": "USD"
+  },
+  "preferences": {
+    "vehicle_categories": [
+      "any"
+    ],
+    "preferred_companies": [
+      "Avis",
+      "Budget",
+      "Sixt",
+      "Hertz",
+      "Europcar",
+      "Alamo Rent a Car"
+    ],
+    "allow_other_companies": true,
+    "company_priority": "price_tiebreak",
+    "sort_by": "total_price_ascending"
+  },
+  "execution": {
+    "max_offers": 100,
+    "max_duration_seconds": 300,
+    "max_consecutive_errors": 3,
+    "require_evidence": true,
+    "human_approval_required_for_changes": true
+  }
+}

@@ -1,0 +1,383 @@
+{
+  "offers": [
+    {
+      "id": "DEMO-01",
+      "url": "https://rental.example/offer/DEMO-01",
+      "observed_at": "2026-11-25T15:55:00Z",
+      "claims": {
+        "pickup_location": {
+          "value": "Aeropuerto Las Américas (SDQ)",
+          "evidence": {
+            "url": "https://rental.example/offer/DEMO-01",
+            "quote": "Aeropuerto Las Américas (SDQ)",
+            "observed_at": "2026-11-25T15:55:00Z"
+          }
+        },
+        "pickup": {
+          "value": "2026-12-10T10:00:00-04:00",
+          "evidence": {
+            "url": "https://rental.example/offer/DEMO-01",
+            "quote": "Recogida el 10 de diciembre de 2026 a las 10:00 AST",
+            "observed_at": "2026-11-25T15:55:00Z"
+          }
+        },
+        "return": {
+          "value": "2026-12-13T10:00:00-04:00",
+          "evidence": {
+            "url": "https://rental.example/offer/DEMO-01",
+            "quote": "Devolución el 13 de diciembre de 2026 a las 10:00 AST",
+            "observed_at": "2026-11-25T15:55:00Z"
+          }
+        },
+        "company": {
+          "value": "Arrendadora Demo",
+          "evidence": {
+            "url": "https://rental.example/offer/DEMO-01",
+            "quote": "Proveedor del vehículo: Arrendadora Demo",
+            "observed_at": "2026-11-25T15:55:00Z"
+          }
+        },
+        "category": {
+          "value": "Sedán",
+          "evidence": {
+            "url": "https://rental.example/offer/DEMO-01",
+            "quote": "Categoría: Sedán",
+            "observed_at": "2026-11-25T15:55:00Z"
+          }
+        },
+        "transmission": {
+          "value": "automatic",
+          "evidence": {
+            "url": "https://rental.example/offer/DEMO-01",
+            "quote": "Transmisión automática",
+            "observed_at": "2026-11-25T15:55:00Z"
+          }
+        },
+        "cancellation": {
+          "value": {
+            "free": true,
+            "deadline": "2026-12-09T10:00:00-04:00"
+          },
+          "evidence": {
+            "url": "https://rental.example/offer/DEMO-01",
+            "quote": "Cancele sin penalización hasta el 9 de diciembre a las 10:00 AST",
+            "observed_at": "2026-11-25T15:55:00Z"
+          }
+        },
+        "payment": {
+          "value": {
+            "method": "at_pickup",
+            "mandatory_prepayment": false
+          },
+          "evidence": {
+            "url": "https://rental.example/offer/DEMO-01",
+            "quote": "El alquiler se paga al recoger el vehículo. No se requiere prepago.",
+            "observed_at": "2026-11-25T15:55:00Z"
+          }
+        },
+        "price": {
+          "value": {
+            "total": "184.20",
+            "currency": "USD",
+            "includes_mandatory_charges": true
+          },
+          "evidence": {
+            "url": "https://rental.example/offer/DEMO-01",
+            "quote": "Total del alquiler USD 184.20, incluidos impuestos y cargos obligatorios",
+            "observed_at": "2026-11-25T15:55:00Z"
+          }
+        },
+        "deposit": {
+          "value": {
+            "required": true,
+            "amount": "250.00",
+            "currency": "USD"
+          },
+          "evidence": {
+            "url": "https://rental.example/offer/DEMO-01",
+            "quote": "Retención de USD 250.00 al recoger el vehículo",
+            "observed_at": "2026-11-25T15:55:00Z"
+          }
+        },
+        "card": {
+          "value": {
+            "required": true,
+            "terms": "Tarjeta de crédito a nombre del conductor"
+          },
+          "evidence": {
+            "url": "https://rental.example/offer/DEMO-01",
+            "quote": "Traiga una tarjeta de crédito a nombre del conductor",
+            "observed_at": "2026-11-25T15:55:00Z"
+          }
+        },
+        "age": {
+          "value": {
+            "minimum": 25
+          },
+          "evidence": {
+            "url": "https://rental.example/offer/DEMO-01",
+            "quote": "Edad mínima de 25 años",
+            "observed_at": "2026-11-25T15:55:00Z"
+          }
+        },
+        "availability": {
+          "value": true,
+          "evidence": {
+            "url": "https://rental.example/offer/DEMO-01",
+            "quote": "La tarifa aparece seleccionable para estas fechas",
+            "observed_at": "2026-11-25T15:55:00Z"
+          }
+        }
+      }
+    },
+    {
+      "id": "DEMO-02",
+      "url": "https://rental.example/offer/DEMO-02",
+      "observed_at": "2026-11-25T15:55:00Z",
+      "claims": {
+        "pickup_location": {
+          "value": "Aeropuerto Las Américas (SDQ)",
+          "evidence": {
+            "url": "https://rental.example/offer/DEMO-02",
+            "quote": "Aeropuerto Las Américas (SDQ)",
+            "observed_at": "2026-11-25T15:55:00Z"
+          }
+        },
+        "pickup": {
+          "value": "2026-12-10T10:00:00-04:00",
+          "evidence": {
+            "url": "https://rental.example/offer/DEMO-02",
+            "quote": "Recogida el 10 de diciembre de 2026 a las 10:00 AST",
+            "observed_at": "2026-11-25T15:55:00Z"
+          }
+        },
+        "return": {
+          "value": "2026-12-13T10:00:00-04:00",
+          "evidence": {
+            "url": "https://rental.example/offer/DEMO-02",
+            "quote": "Devolución el 13 de diciembre de 2026 a las 10:00 AST",
+            "observed_at": "2026-11-25T15:55:00Z"
+          }
+        },
+        "company": {
+          "value": "Arrendadora Demo",
+          "evidence": {
+            "url": "https://rental.example/offer/DEMO-02",
+            "quote": "Proveedor del vehículo: Arrendadora Demo",
+            "observed_at": "2026-11-25T15:55:00Z"
+          }
+        },
+        "category": {
+          "value": "Sedán",
+          "evidence": {
+            "url": "https://rental.example/offer/DEMO-02",
+            "quote": "Categoría: Sedán",
+            "observed_at": "2026-11-25T15:55:00Z"
+          }
+        },
+        "transmission": {
+          "value": "automatic",
+          "evidence": {
+            "url": "https://rental.example/offer/DEMO-02",
+            "quote": "Transmisión automática",
+            "observed_at": "2026-11-25T15:55:00Z"
+          }
+        },
+        "payment": {
+          "value": {
+            "method": "at_pickup",
+            "mandatory_prepayment": false
+          },
+          "evidence": {
+            "url": "https://rental.example/offer/DEMO-02",
+            "quote": "El alquiler se paga al recoger el vehículo. No se requiere prepago.",
+            "observed_at": "2026-11-25T15:55:00Z"
+          }
+        },
+        "price": {
+          "value": {
+            "total": "184.20",
+            "currency": "USD",
+            "includes_mandatory_charges": true
+          },
+          "evidence": {
+            "url": "https://rental.example/offer/DEMO-02",
+            "quote": "Total del alquiler USD 184.20, incluidos impuestos y cargos obligatorios",
+            "observed_at": "2026-11-25T15:55:00Z"
+          }
+        },
+        "deposit": {
+          "value": {
+            "required": true,
+            "amount": "250.00",
+            "currency": "USD"
+          },
+          "evidence": {
+            "url": "https://rental.example/offer/DEMO-02",
+            "quote": "Retención de USD 250.00 al recoger el vehículo",
+            "observed_at": "2026-11-25T15:55:00Z"
+          }
+        },
+        "card": {
+          "value": {
+            "required": true,
+            "terms": "Tarjeta de crédito a nombre del conductor"
+          },
+          "evidence": {
+            "url": "https://rental.example/offer/DEMO-02",
+            "quote": "Traiga una tarjeta de crédito a nombre del conductor",
+            "observed_at": "2026-11-25T15:55:00Z"
+          }
+        },
+        "age": {
+          "value": {
+            "minimum": 25
+          },
+          "evidence": {
+            "url": "https://rental.example/offer/DEMO-02",
+            "quote": "Edad mínima de 25 años",
+            "observed_at": "2026-11-25T15:55:00Z"
+          }
+        },
+        "availability": {
+          "value": true,
+          "evidence": {
+            "url": "https://rental.example/offer/DEMO-02",
+            "quote": "La tarifa aparece seleccionable para estas fechas",
+            "observed_at": "2026-11-25T15:55:00Z"
+          }
+        }
+      }
+    },
+    {
+      "id": "DEMO-03",
+      "url": "https://rental.example/offer/DEMO-03",
+      "observed_at": "2026-11-25T15:55:00Z",
+      "claims": {
+        "pickup_location": {
+          "value": "Aeropuerto Las Américas (SDQ)",
+          "evidence": {
+            "url": "https://rental.example/offer/DEMO-03",
+            "quote": "Aeropuerto Las Américas (SDQ)",
+            "observed_at": "2026-11-25T15:55:00Z"
+          }
+        },
+        "pickup": {
+          "value": "2026-12-10T10:00:00-04:00",
+          "evidence": {
+            "url": "https://rental.example/offer/DEMO-03",
+            "quote": "Recogida el 10 de diciembre de 2026 a las 10:00 AST",
+            "observed_at": "2026-11-25T15:55:00Z"
+          }
+        },
+        "return": {
+          "value": "2026-12-13T10:00:00-04:00",
+          "evidence": {
+            "url": "https://rental.example/offer/DEMO-03",
+            "quote": "Devolución el 13 de diciembre de 2026 a las 10:00 AST",
+            "observed_at": "2026-11-25T15:55:00Z"
+          }
+        },
+        "company": {
+          "value": "Arrendadora Demo",
+          "evidence": {
+            "url": "https://rental.example/offer/DEMO-03",
+            "quote": "Proveedor del vehículo: Arrendadora Demo",
+            "observed_at": "2026-11-25T15:55:00Z"
+          }
+        },
+        "category": {
+          "value": "Sedán",
+          "evidence": {
+            "url": "https://rental.example/offer/DEMO-03",
+            "quote": "Categoría: Sedán",
+            "observed_at": "2026-11-25T15:55:00Z"
+          }
+        },
+        "transmission": {
+          "value": "automatic",
+          "evidence": {
+            "url": "https://rental.example/offer/DEMO-03",
+            "quote": "Transmisión automática",
+            "observed_at": "2026-11-25T15:55:00Z"
+          }
+        },
+        "cancellation": {
+          "value": {
+            "free": true,
+            "deadline": "2026-12-09T10:00:00-04:00"
+          },
+          "evidence": {
+            "url": "https://rental.example/offer/DEMO-03",
+            "quote": "Cancele sin penalización hasta el 9 de diciembre a las 10:00 AST",
+            "observed_at": "2026-11-25T15:55:00Z"
+          }
+        },
+        "payment": {
+          "value": {
+            "method": "prepay",
+            "mandatory_prepayment": true
+          },
+          "evidence": {
+            "url": "https://rental.example/offer/DEMO-03",
+            "quote": "Se requiere el pago completo para reservar",
+            "observed_at": "2026-11-25T15:55:00Z"
+          }
+        },
+        "price": {
+          "value": {
+            "total": "184.20",
+            "currency": "USD",
+            "includes_mandatory_charges": true
+          },
+          "evidence": {
+            "url": "https://rental.example/offer/DEMO-03",
+            "quote": "Total del alquiler USD 184.20, incluidos impuestos y cargos obligatorios",
+            "observed_at": "2026-11-25T15:55:00Z"
+          }
+        },
+        "deposit": {
+          "value": {
+            "required": true,
+            "amount": "250.00",
+            "currency": "USD"
+          },
+          "evidence": {
+            "url": "https://rental.example/offer/DEMO-03",
+            "quote": "Retención de USD 250.00 al recoger el vehículo",
+            "observed_at": "2026-11-25T15:55:00Z"
+          }
+        },
+        "card": {
+          "value": {
+            "required": true,
+            "terms": "Tarjeta de crédito a nombre del conductor"
+          },
+          "evidence": {
+            "url": "https://rental.example/offer/DEMO-03",
+            "quote": "Traiga una tarjeta de crédito a nombre del conductor",
+            "observed_at": "2026-11-25T15:55:00Z"
+          }
+        },
+        "age": {
+          "value": {
+            "minimum": 25
+          },
+          "evidence": {
+            "url": "https://rental.example/offer/DEMO-03",
+            "quote": "Edad mínima de 25 años",
+            "observed_at": "2026-11-25T15:55:00Z"
+          }
+        },
+        "availability": {
+          "value": true,
+          "evidence": {
+            "url": "https://rental.example/offer/DEMO-03",
+            "quote": "La tarifa aparece seleccionable para estas fechas",
+            "observed_at": "2026-11-25T15:55:00Z"
+          }
+        }
+      }
+    }
+  ]
+}

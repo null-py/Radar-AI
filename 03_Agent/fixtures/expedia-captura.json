@@ -1,0 +1,1272 @@
+{
+  "schema_version": "2.0.0",
+  "search_id": "RAD-SEARCH-VCE-20261220",
+  "source": "expedia",
+  "source_search_url": "https://test.ean.com/v2/cars/availability",
+  "captured_at": "2026-11-25T20:55:00+00:00",
+  "coverage": {
+    "status": "completed",
+    "reason": "Conjunto sintético completo"
+  },
+  "offers": [
+    {
+      "offer_id": "EXP-ef1be30ea51110863c387876226071a5",
+      "rate_id": "RATE-ef1be30ea51110863c387876226071a5",
+      "provider_id": "SYNTH-0",
+      "vehicle_id": null,
+      "url": "https://test.ean.com/v2/cars/availability",
+      "observed_at": "2026-11-25T20:55:00+00:00",
+      "claims": {
+        "company": {
+          "value": "Avis",
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-ef1be30ea51110863c387876226071a5",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": "Avis"
+          }
+        },
+        "category": {
+          "value": "C",
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-ef1be30ea51110863c387876226071a5",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": "CCAR"
+          }
+        },
+        "transmission": {
+          "value": "automatic",
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-ef1be30ea51110863c387876226071a5",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": "CCAR"
+          }
+        },
+        "pickup_location": {
+          "value": "VCE",
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-ef1be30ea51110863c387876226071a5",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": {
+              "type": "airport",
+              "airport_code": "VCE"
+            }
+          }
+        },
+        "dropoff_location": {
+          "value": "VCE",
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-ef1be30ea51110863c387876226071a5",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": {
+              "type": "airport",
+              "airport_code": "VCE"
+            }
+          }
+        },
+        "pickup": {
+          "value": "2026-12-20T12:00:00+01:00",
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-ef1be30ea51110863c387876226071a5",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": "2026-12-20T12:00:00"
+          }
+        },
+        "return": {
+          "value": "2026-12-27T12:00:00+01:00",
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-ef1be30ea51110863c387876226071a5",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": "2026-12-27T12:00:00"
+          }
+        },
+        "cancellation": {
+          "value": {
+            "free": true,
+            "deadline": "2026-12-19T10:00:00+01:00"
+          },
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-ef1be30ea51110863c387876226071a5",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": [
+              {
+                "currency": "USD",
+                "start": "2026-12-19T10:00:00",
+                "amount": "50.00"
+              }
+            ]
+          }
+        },
+        "payment": {
+          "value": {
+            "method": "at_pickup",
+            "mandatory_prepayment": false,
+            "collector": "vendor"
+          },
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-ef1be30ea51110863c387876226071a5",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": {
+              "merchant_of_record": "vendor",
+              "due_at_booking": {
+                "request_currency": "0.00",
+                "billable_currency": null
+              }
+            }
+          }
+        },
+        "price": {
+          "value": {
+            "total": "184.20",
+            "currency": "USD",
+            "includes_mandatory_charges": true
+          },
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-ef1be30ea51110863c387876226071a5",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": {
+              "inclusive": {
+                "request_currency": {
+                  "value": "184.20",
+                  "currency": "USD"
+                }
+              },
+              "road_tax_disclaimer": null
+            }
+          }
+        },
+        "availability": {
+          "value": true,
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-ef1be30ea51110863c387876226071a5",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": 200
+          }
+        },
+        "deposit": {
+          "value": {
+            "required": true,
+            "amount": "250.00",
+            "currency": "EUR"
+          },
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-ef1be30ea51110863c387876226071a5",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": {
+              "billable_currency": {
+                "value": "250.00",
+                "currency": "EUR"
+              }
+            }
+          }
+        },
+        "mileage": {
+          "value": "Unlimited mileage",
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-ef1be30ea51110863c387876226071a5",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": "Unlimited mileage"
+          }
+        },
+        "fuel": {
+          "value": "full_to_full",
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-ef1be30ea51110863c387876226071a5",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": "full_to_full"
+          }
+        },
+        "insurance": {
+          "value": {
+            "collision_damage_waiver": {
+              "description": "Collision Damage Waiver",
+              "deductible": {
+                "billable_currency": {
+                  "value": "900.00",
+                  "currency": "EUR"
+                }
+              }
+            }
+          },
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-ef1be30ea51110863c387876226071a5",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": {
+              "collision_damage_waiver": {
+                "description": "Collision Damage Waiver",
+                "deductible": {
+                  "billable_currency": {
+                    "value": "900.00",
+                    "currency": "EUR"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "offer_id": "EXP-63f4ce1cf112cee007b7bd752908696e",
+      "rate_id": "RATE-63f4ce1cf112cee007b7bd752908696e",
+      "provider_id": "SYNTH-1",
+      "vehicle_id": null,
+      "url": "https://test.ean.com/v2/cars/availability",
+      "observed_at": "2026-11-25T20:55:00+00:00",
+      "claims": {
+        "company": {
+          "value": "Proveedor alternativo simulado",
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-63f4ce1cf112cee007b7bd752908696e",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": "Proveedor alternativo simulado"
+          }
+        },
+        "category": {
+          "value": "C",
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-63f4ce1cf112cee007b7bd752908696e",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": "CCAR"
+          }
+        },
+        "transmission": {
+          "value": "automatic",
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-63f4ce1cf112cee007b7bd752908696e",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": "CCAR"
+          }
+        },
+        "pickup_location": {
+          "value": "VCE",
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-63f4ce1cf112cee007b7bd752908696e",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": {
+              "type": "airport",
+              "airport_code": "VCE"
+            }
+          }
+        },
+        "dropoff_location": {
+          "value": "VCE",
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-63f4ce1cf112cee007b7bd752908696e",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": {
+              "type": "airport",
+              "airport_code": "VCE"
+            }
+          }
+        },
+        "pickup": {
+          "value": "2026-12-20T12:00:00+01:00",
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-63f4ce1cf112cee007b7bd752908696e",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": "2026-12-20T12:00:00"
+          }
+        },
+        "return": {
+          "value": "2026-12-27T12:00:00+01:00",
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-63f4ce1cf112cee007b7bd752908696e",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": "2026-12-27T12:00:00"
+          }
+        },
+        "cancellation": {
+          "value": {
+            "free": true,
+            "deadline": "2026-12-19T10:00:00+01:00"
+          },
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-63f4ce1cf112cee007b7bd752908696e",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": [
+              {
+                "currency": "USD",
+                "start": "2026-12-19T10:00:00",
+                "amount": "50.00"
+              }
+            ]
+          }
+        },
+        "payment": {
+          "value": {
+            "method": "at_pickup",
+            "mandatory_prepayment": false,
+            "collector": "vendor"
+          },
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-63f4ce1cf112cee007b7bd752908696e",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": {
+              "merchant_of_record": "vendor",
+              "due_at_booking": {
+                "request_currency": "0.00",
+                "billable_currency": null
+              }
+            }
+          }
+        },
+        "price": {
+          "value": {
+            "total": "170.00",
+            "currency": "USD",
+            "includes_mandatory_charges": true
+          },
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-63f4ce1cf112cee007b7bd752908696e",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": {
+              "inclusive": {
+                "request_currency": {
+                  "value": "170.00",
+                  "currency": "USD"
+                }
+              },
+              "road_tax_disclaimer": null
+            }
+          }
+        },
+        "availability": {
+          "value": true,
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-63f4ce1cf112cee007b7bd752908696e",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": 200
+          }
+        },
+        "deposit": {
+          "value": {
+            "required": true,
+            "amount": "250.00",
+            "currency": "EUR"
+          },
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-63f4ce1cf112cee007b7bd752908696e",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": {
+              "billable_currency": {
+                "value": "250.00",
+                "currency": "EUR"
+              }
+            }
+          }
+        },
+        "mileage": {
+          "value": "Unlimited mileage",
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-63f4ce1cf112cee007b7bd752908696e",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": "Unlimited mileage"
+          }
+        },
+        "fuel": {
+          "value": "full_to_full",
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-63f4ce1cf112cee007b7bd752908696e",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": "full_to_full"
+          }
+        },
+        "insurance": {
+          "value": {
+            "collision_damage_waiver": {
+              "description": "Collision Damage Waiver",
+              "deductible": {
+                "billable_currency": {
+                  "value": "900.00",
+                  "currency": "EUR"
+                }
+              }
+            }
+          },
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-63f4ce1cf112cee007b7bd752908696e",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": {
+              "collision_damage_waiver": {
+                "description": "Collision Damage Waiver",
+                "deductible": {
+                  "billable_currency": {
+                    "value": "900.00",
+                    "currency": "EUR"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "offer_id": "EXP-f58c4a216743f94f9b92c08a5ec93c9d",
+      "rate_id": "RATE-f58c4a216743f94f9b92c08a5ec93c9d",
+      "provider_id": "SYNTH-2",
+      "vehicle_id": null,
+      "url": "https://test.ean.com/v2/cars/availability",
+      "observed_at": "2026-11-25T20:55:00+00:00",
+      "claims": {
+        "company": {
+          "value": "Hertz",
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-f58c4a216743f94f9b92c08a5ec93c9d",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": "Hertz"
+          }
+        },
+        "category": {
+          "value": "C",
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-f58c4a216743f94f9b92c08a5ec93c9d",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": "CCAR"
+          }
+        },
+        "transmission": {
+          "value": "automatic",
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-f58c4a216743f94f9b92c08a5ec93c9d",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": "CCAR"
+          }
+        },
+        "pickup_location": {
+          "value": "VCE",
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-f58c4a216743f94f9b92c08a5ec93c9d",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": {
+              "type": "airport",
+              "airport_code": "VCE"
+            }
+          }
+        },
+        "dropoff_location": {
+          "value": "VCE",
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-f58c4a216743f94f9b92c08a5ec93c9d",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": {
+              "type": "airport",
+              "airport_code": "VCE"
+            }
+          }
+        },
+        "pickup": {
+          "value": "2026-12-20T12:00:00+01:00",
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-f58c4a216743f94f9b92c08a5ec93c9d",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": "2026-12-20T12:00:00"
+          }
+        },
+        "return": {
+          "value": "2026-12-27T12:00:00+01:00",
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-f58c4a216743f94f9b92c08a5ec93c9d",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": "2026-12-27T12:00:00"
+          }
+        },
+        "cancellation": {
+          "value": {
+            "free": true,
+            "deadline": "2026-12-19T10:00:00+01:00"
+          },
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-f58c4a216743f94f9b92c08a5ec93c9d",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": [
+              {
+                "currency": "USD",
+                "start": "2026-12-19T10:00:00",
+                "amount": "50.00"
+              }
+            ]
+          }
+        },
+        "payment": {
+          "value": {
+            "method": "at_pickup",
+            "mandatory_prepayment": false,
+            "collector": "vendor"
+          },
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-f58c4a216743f94f9b92c08a5ec93c9d",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": {
+              "merchant_of_record": "vendor",
+              "due_at_booking": {
+                "request_currency": "0.00",
+                "billable_currency": null
+              }
+            }
+          }
+        },
+        "price": {
+          "value": {
+            "total": "170.00",
+            "currency": "USD",
+            "includes_mandatory_charges": true
+          },
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-f58c4a216743f94f9b92c08a5ec93c9d",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": {
+              "inclusive": {
+                "request_currency": {
+                  "value": "170.00",
+                  "currency": "USD"
+                }
+              },
+              "road_tax_disclaimer": null
+            }
+          }
+        },
+        "availability": {
+          "value": true,
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-f58c4a216743f94f9b92c08a5ec93c9d",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": 200
+          }
+        },
+        "deposit": {
+          "value": {
+            "required": true,
+            "amount": "250.00",
+            "currency": "EUR"
+          },
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-f58c4a216743f94f9b92c08a5ec93c9d",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": {
+              "billable_currency": {
+                "value": "250.00",
+                "currency": "EUR"
+              }
+            }
+          }
+        },
+        "mileage": {
+          "value": "Unlimited mileage",
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-f58c4a216743f94f9b92c08a5ec93c9d",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": "Unlimited mileage"
+          }
+        },
+        "fuel": {
+          "value": "full_to_full",
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-f58c4a216743f94f9b92c08a5ec93c9d",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": "full_to_full"
+          }
+        },
+        "insurance": {
+          "value": {
+            "collision_damage_waiver": {
+              "description": "Collision Damage Waiver",
+              "deductible": {
+                "billable_currency": {
+                  "value": "900.00",
+                  "currency": "EUR"
+                }
+              }
+            }
+          },
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-f58c4a216743f94f9b92c08a5ec93c9d",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": {
+              "collision_damage_waiver": {
+                "description": "Collision Damage Waiver",
+                "deductible": {
+                  "billable_currency": {
+                    "value": "900.00",
+                    "currency": "EUR"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "offer_id": "EXP-3a033c60052d1728c1066ecbf67f1c4e",
+      "rate_id": "RATE-3a033c60052d1728c1066ecbf67f1c4e",
+      "provider_id": "SYNTH-3",
+      "vehicle_id": null,
+      "url": "https://test.ean.com/v2/cars/availability",
+      "observed_at": "2026-11-25T20:55:00+00:00",
+      "claims": {
+        "company": {
+          "value": "Sixt",
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-3a033c60052d1728c1066ecbf67f1c4e",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": "Sixt"
+          }
+        },
+        "category": {
+          "value": "C",
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-3a033c60052d1728c1066ecbf67f1c4e",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": "CCAR"
+          }
+        },
+        "transmission": {
+          "value": "automatic",
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-3a033c60052d1728c1066ecbf67f1c4e",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": "CCAR"
+          }
+        },
+        "pickup_location": {
+          "value": "VCE",
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-3a033c60052d1728c1066ecbf67f1c4e",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": {
+              "type": "airport",
+              "airport_code": "VCE"
+            }
+          }
+        },
+        "dropoff_location": {
+          "value": "VCE",
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-3a033c60052d1728c1066ecbf67f1c4e",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": {
+              "type": "airport",
+              "airport_code": "VCE"
+            }
+          }
+        },
+        "pickup": {
+          "value": "2026-12-20T12:00:00+01:00",
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-3a033c60052d1728c1066ecbf67f1c4e",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": "2026-12-20T12:00:00"
+          }
+        },
+        "return": {
+          "value": "2026-12-27T12:00:00+01:00",
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-3a033c60052d1728c1066ecbf67f1c4e",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": "2026-12-27T12:00:00"
+          }
+        },
+        "cancellation": {
+          "value": {
+            "free": true,
+            "deadline": "2026-12-19T10:00:00+01:00"
+          },
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-3a033c60052d1728c1066ecbf67f1c4e",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": [
+              {
+                "currency": "USD",
+                "start": "2026-12-19T10:00:00",
+                "amount": "50.00"
+              }
+            ]
+          }
+        },
+        "payment": {
+          "value": {
+            "method": "prepay",
+            "mandatory_prepayment": true,
+            "collector": "vendor"
+          },
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-3a033c60052d1728c1066ecbf67f1c4e",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": {
+              "merchant_of_record": "vendor",
+              "due_at_booking": {
+                "request_currency": "25.00",
+                "billable_currency": null
+              }
+            }
+          }
+        },
+        "price": {
+          "value": {
+            "total": "160.00",
+            "currency": "USD",
+            "includes_mandatory_charges": true
+          },
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-3a033c60052d1728c1066ecbf67f1c4e",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": {
+              "inclusive": {
+                "request_currency": {
+                  "value": "160.00",
+                  "currency": "USD"
+                }
+              },
+              "road_tax_disclaimer": null
+            }
+          }
+        },
+        "availability": {
+          "value": true,
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-3a033c60052d1728c1066ecbf67f1c4e",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": 200
+          }
+        },
+        "deposit": {
+          "value": {
+            "required": true,
+            "amount": "250.00",
+            "currency": "EUR"
+          },
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-3a033c60052d1728c1066ecbf67f1c4e",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": {
+              "billable_currency": {
+                "value": "250.00",
+                "currency": "EUR"
+              }
+            }
+          }
+        },
+        "mileage": {
+          "value": "Unlimited mileage",
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-3a033c60052d1728c1066ecbf67f1c4e",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": "Unlimited mileage"
+          }
+        },
+        "fuel": {
+          "value": "full_to_full",
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-3a033c60052d1728c1066ecbf67f1c4e",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": "full_to_full"
+          }
+        },
+        "insurance": {
+          "value": {
+            "collision_damage_waiver": {
+              "description": "Collision Damage Waiver",
+              "deductible": {
+                "billable_currency": {
+                  "value": "900.00",
+                  "currency": "EUR"
+                }
+              }
+            }
+          },
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-3a033c60052d1728c1066ecbf67f1c4e",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": {
+              "collision_damage_waiver": {
+                "description": "Collision Damage Waiver",
+                "deductible": {
+                  "billable_currency": {
+                    "value": "900.00",
+                    "currency": "EUR"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "offer_id": "EXP-1f7f322ba1e9fe0b068f902dc2585185",
+      "rate_id": "RATE-1f7f322ba1e9fe0b068f902dc2585185",
+      "provider_id": "SYNTH-4",
+      "vehicle_id": null,
+      "url": "https://test.ean.com/v2/cars/availability",
+      "observed_at": "2026-11-25T20:55:00+00:00",
+      "claims": {
+        "company": {
+          "value": "Budget",
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-1f7f322ba1e9fe0b068f902dc2585185",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": "Budget"
+          }
+        },
+        "category": {
+          "value": "C",
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-1f7f322ba1e9fe0b068f902dc2585185",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": "CCAR"
+          }
+        },
+        "transmission": {
+          "value": "automatic",
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-1f7f322ba1e9fe0b068f902dc2585185",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": "CCAR"
+          }
+        },
+        "pickup_location": {
+          "value": "VCE",
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-1f7f322ba1e9fe0b068f902dc2585185",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": {
+              "type": "airport",
+              "airport_code": "VCE"
+            }
+          }
+        },
+        "dropoff_location": {
+          "value": "VCE",
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-1f7f322ba1e9fe0b068f902dc2585185",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": {
+              "type": "airport",
+              "airport_code": "VCE"
+            }
+          }
+        },
+        "pickup": {
+          "value": "2026-12-20T12:00:00+01:00",
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-1f7f322ba1e9fe0b068f902dc2585185",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": "2026-12-20T12:00:00"
+          }
+        },
+        "return": {
+          "value": "2026-12-27T12:00:00+01:00",
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-1f7f322ba1e9fe0b068f902dc2585185",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": "2026-12-27T12:00:00"
+          }
+        },
+        "payment": {
+          "value": {
+            "method": "at_pickup",
+            "mandatory_prepayment": false,
+            "collector": "vendor"
+          },
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-1f7f322ba1e9fe0b068f902dc2585185",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": {
+              "merchant_of_record": "vendor",
+              "due_at_booking": {
+                "request_currency": "0.00",
+                "billable_currency": null
+              }
+            }
+          }
+        },
+        "price": {
+          "value": {
+            "total": "165.00",
+            "currency": "USD",
+            "includes_mandatory_charges": true
+          },
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-1f7f322ba1e9fe0b068f902dc2585185",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": {
+              "inclusive": {
+                "request_currency": {
+                  "value": "165.00",
+                  "currency": "USD"
+                }
+              },
+              "road_tax_disclaimer": null
+            }
+          }
+        },
+        "availability": {
+          "value": true,
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-1f7f322ba1e9fe0b068f902dc2585185",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": 200
+          }
+        },
+        "deposit": {
+          "value": {
+            "required": true,
+            "amount": "250.00",
+            "currency": "EUR"
+          },
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-1f7f322ba1e9fe0b068f902dc2585185",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": {
+              "billable_currency": {
+                "value": "250.00",
+                "currency": "EUR"
+              }
+            }
+          }
+        },
+        "mileage": {
+          "value": "Unlimited mileage",
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-1f7f322ba1e9fe0b068f902dc2585185",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": "Unlimited mileage"
+          }
+        },
+        "fuel": {
+          "value": "full_to_full",
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-1f7f322ba1e9fe0b068f902dc2585185",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": "full_to_full"
+          }
+        },
+        "insurance": {
+          "value": {
+            "collision_damage_waiver": {
+              "description": "Collision Damage Waiver",
+              "deductible": {
+                "billable_currency": {
+                  "value": "900.00",
+                  "currency": "EUR"
+                }
+              }
+            }
+          },
+          "evidence": {
+            "url": "https://test.ean.com/v2/cars/availability",
+            "observed_at": "2026-11-25T20:55:00+00:00",
+            "rate_id": "RATE-1f7f322ba1e9fe0b068f902dc2585185",
+            "search_id": "RAD-SEARCH-VCE-20261220",
+            "scope": "rate",
+            "kind": "rapid_structured",
+            "source_data": {
+              "collision_damage_waiver": {
+                "description": "Collision Damage Waiver",
+                "deductible": {
+                  "billable_currency": {
+                    "value": "900.00",
+                    "currency": "EUR"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

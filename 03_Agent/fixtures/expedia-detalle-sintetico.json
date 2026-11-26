@@ -1,0 +1,35 @@
+{
+  "vendor": {"id": "AV-SYNTH", "name": "Avis"},
+  "description": "Vehículo de prueba",
+  "locations": {
+    "pickup": {"type": "airport", "airport_code": "VCE"},
+    "dropoff": {"type": "airport", "airport_code": "VCE"}
+  },
+  "pickup_time": "2026-12-20T12:00:00",
+  "dropoff_time": "2026-12-27T12:00:00",
+  "acriss_code": "CCAR",
+  "rate": {
+    "merchant_of_record": "vendor",
+    "pricing": {
+      "totals": {
+        "inclusive": {"request_currency": {"value": "184.20", "currency": "USD"}},
+        "due_at_booking": {"request_currency": {"value": "0.00", "currency": ""}}
+      },
+      "refundable_security_deposit": {"billable_currency": {"value": "250.00", "currency": "EUR"}}
+    }
+  },
+  "cancel_penalties": [{"currency": "USD", "start": "2026-12-19T10:00:00", "amount": "50.00"}],
+  "mileage_tracking": "Unlimited mileage",
+  "fuel_level": "full_to_full",
+  "insurance_coverage": {
+    "included": {
+      "collision_damage_waiver": {
+        "description": "Collision Damage Waiver",
+        "deductible": {"billable_currency": {"value": "900.00", "currency": "EUR"}}
+      }
+    }
+  },
+  "links": {
+    "book": {"method": "POST", "href": "https://test.ean.com/v2/itineraries/car"}
+  }
+}

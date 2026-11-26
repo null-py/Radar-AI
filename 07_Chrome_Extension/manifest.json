@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Radar AI",
+  "version": "0.4.0",
+  "description": "Recopila fichas visibles y guarda el texto que el usuario copia de Expedia.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["http://127.0.0.1/*"],
+  "action": {
+    "default_title": "Radar AI",
+    "default_popup": "popup.html"
+  }
+}

@@ -1,0 +1,14 @@
+.DS_Store
+__pycache__/
+.venv-radar-chrome/
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.zip
+/04_Logs/AGENT_Radar/*
+/04_Logs/OPERATOR/*
+/05_Backups/*
+!/05_Backups/README.md

@@ -1,0 +1,9 @@
+{
+  "pickup_location": "Aeropuerto Las Américas (SDQ)",
+  "pickup": "2026-12-10T10:00:00-04:00",
+  "return": "2026-12-13T10:00:00-04:00",
+  "timezone": "America/Santo_Domingo",
+  "company": "Arrendadora Demo",
+  "currency": "USD",
+  "category": "Sedán"
+}

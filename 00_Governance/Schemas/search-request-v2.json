@@ -1,0 +1,248 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Radar AI \u00b7 Solicitud v2",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "2.0.0"
+    },
+    "search_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$"
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "provider": {
+          "const": "expedia"
+        },
+        "mode": {
+          "enum": [
+            "authorized_api",
+            "reviewed_capture"
+          ]
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "language": {
+          "type": "string",
+          "pattern": "^[a-z]{2}-[A-Z]{2}$"
+        },
+        "country_code": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[A-Z]{2}$"
+        }
+      },
+      "required": [
+        "provider",
+        "mode",
+        "currency",
+        "language"
+      ]
+    },
+    "itinerary": {
+      "type": "object",
+      "properties": {
+        "pickup": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "date_time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "timezone": {
+              "type": "string",
+              "minLength": 1
+            },
+            "airport_code": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$"
+            },
+            "location_id": {
+              "type": "string",
+              "pattern": "^[0-9]{1,16}$"
+            },
+            "coordinates": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number",
+                  "minimum": -90,
+                  "maximum": 90
+                },
+                {
+                  "type": "number",
+                  "minimum": -180,
+                  "maximum": 180
+                }
+              ],
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "required": [
+            "name",
+            "date_time",
+            "timezone"
+          ]
+        },
+        "dropoff": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "date_time": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "timezone": {
+              "type": "string",
+              "minLength": 1
+            },
+            "airport_code": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$"
+            },
+            "location_id": {
+              "type": "string",
+              "pattern": "^[0-9]{1,16}$"
+            },
+            "coordinates": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number",
+                  "minimum": -90,
+                  "maximum": 90
+                },
+                {
+                  "type": "number",
+                  "minimum": -180,
+                  "maximum": 180
+                }
+              ],
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "required": [
+            "name",
+            "date_time",
+            "timezone"
+          ]
+        },
+        "driver_age": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 120
+        }
+      },
+      "required": [
+        "pickup",
+        "dropoff"
+      ]
+    },
+    "requirements": {
+      "type": "object",
+      "properties": {
+        "transmission": {
+          "const": "automatic"
+        },
+        "cancellation": {
+          "const": {
+            "required": true,
+            "free": true
+          }
+        },
+        "payment": {
+          "const": {
+            "required": true,
+            "timing": "at_pickup",
+            "mandatory_prepayment": false
+          }
+        },
+        "availability": {
+          "const": true
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        }
+      },
+      "required": []
+    },
+    "preferences": {
+      "type": "object",
+      "properties": {
+        "preferred_companies": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "vehicle_categories": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "allow_other_companies": {
+          "const": true
+        }
+      },
+      "required": []
+    },
+    "execution": {
+      "type": "object",
+      "properties": {
+        "max_offers": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "max_duration_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 300
+        },
+        "max_consecutive_errors": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "require_evidence": {
+          "const": true
+        },
+        "human_approval_required_for_changes": {
+          "const": true
+        }
+      },
+      "required": []
+    }
+  },
+  "required": [
+    "schema_version",
+    "search_id",
+    "source",
+    "itinerary",
+    "requirements",
+    "preferences",
+    "execution"
+  ]
+}

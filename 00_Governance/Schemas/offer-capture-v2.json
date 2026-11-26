@@ -1,0 +1,241 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Radar AI \u00b7 Captura Expedia v2",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "2.0.0"
+    },
+    "search_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$"
+    },
+    "source": {
+      "const": "expedia"
+    },
+    "captured_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source_search_url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "coverage": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "completed",
+            "partial"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "reason"
+      ]
+    },
+    "offers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "offer_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$"
+          },
+          "rate_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$"
+          },
+          "observed_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "claims": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "value": {},
+                "evidence": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string",
+                      "format": "uri",
+                      "pattern": "^https://"
+                    },
+                    "observed_at": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "rate_id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$"
+                    },
+                    "search_id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$"
+                    },
+                    "scope": {
+                      "enum": [
+                        "search",
+                        "vehicle",
+                        "rate"
+                      ]
+                    },
+                    "kind": {
+                      "enum": [
+                        "rapid_structured",
+                        "reviewed_quote"
+                      ]
+                    },
+                    "vehicle_id": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$"
+                    },
+                    "capture": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$"
+                    },
+                    "quote": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "source_data": {},
+                    "review": {
+                      "type": "object",
+                      "properties": {
+                        "reviewer": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$"
+                        },
+                        "supports_value": {
+                          "const": true
+                        },
+                        "reviewed_value": {}
+                      },
+                      "required": [
+                        "reviewer",
+                        "supports_value",
+                        "reviewed_value"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "url",
+                    "observed_at",
+                    "rate_id",
+                    "search_id",
+                    "scope",
+                    "kind"
+                  ],
+                  "allOf": [
+                    {
+                      "if": {
+                        "properties": {
+                          "kind": {
+                            "const": "reviewed_quote"
+                          }
+                        }
+                      },
+                      "then": {
+                        "required": [
+                          "quote",
+                          "review"
+                        ]
+                      }
+                    },
+                    {
+                      "if": {
+                        "properties": {
+                          "kind": {
+                            "const": "rapid_structured"
+                          }
+                        }
+                      },
+                      "then": {
+                        "required": [
+                          "source_data"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "value",
+                "evidence"
+              ]
+            }
+          },
+          "provider_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "vehicle_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,79}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "uncertainty_code": {
+            "const": "rapid_http_410"
+          }
+        },
+        "required": [
+          "offer_id",
+          "rate_id",
+          "observed_at",
+          "url",
+          "claims"
+        ]
+      }
+    },
+    "provider_errors": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "incident": {
+      "type": "string",
+      "minLength": 1
+    },
+    "human_intervention": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "schema_version",
+    "search_id",
+    "source",
+    "captured_at",
+    "coverage",
+    "offers"
+  ]
+}
