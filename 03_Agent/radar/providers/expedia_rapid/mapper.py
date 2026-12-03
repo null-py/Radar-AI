@@ -81,6 +81,20 @@ def derive(field, data, request, now):
         if isinstance(data, str) and re.fullmatch(r"[A-Z]{4}", data):
             return data[0]
         return None
+    if field == "passengers":
+        return data if type(data) is int and 1 <= data <= 99 else None
+    if field in ("luggage", "doors"):
+        keys = ("small", "large") if field == "luggage" else ("min", "max")
+        values = {key: obj(data).get(key) for key in keys}
+        if all(type(count) is int and 0 <= count <= 99 for count in values.values()):
+            return values
+        return None
+    if field == "restrictions":
+        if not isinstance(data, list):
+            return None
+        rules = [{key: item[key] for key in ("title", "statement") if label(item.get(key))}
+                 for item in map(obj, data[:100])]
+        return [rule for rule in rules if rule] or None
     if field == "cancellation":
         return cancellation(data, itinerary["pickup"], now)
     if field == "payment":
@@ -184,6 +198,10 @@ def make_rate(request, candidate, details, observed_at, reference):
     data = {
         "company": vendor.get("name"), "category": code, "transmission": code,
         "vehicle_name": details.get("description"),
+        "passengers": details.get("number_of_passengers"),
+        "luggage": details.get("luggage_count"),
+        "doors": details.get("number_of_doors"),
+        "restrictions": details.get("rules_and_restrictions"),
         "pickup_location": location_data(locations.get("pickup")),
         "dropoff_location": location_data(locations.get("dropoff")),
         "pickup": details.get("pickup_time"), "return": details.get("dropoff_time"),

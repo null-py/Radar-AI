@@ -5,8 +5,10 @@ from collections import defaultdict
 from datetime import datetime
 from decimal import Decimal
 from hashlib import sha256
+from zoneinfo import ZoneInfoNotFoundError
 
 from .input import PREFERRED
+from .providers.expedia_rapid.mapper import local_time
 from .ranking import priority
 
 SEARCH_FIELDS = {
@@ -36,6 +38,7 @@ DAY = Decimal(86400)
 CENT = Decimal("0.01")
 COMPARABLE_EXTRAS = ("category", "capacity", "deposit", "mileage", "fuel", "insurance",
                      "deductible", "mandatory_extras", "restrictions")
+OBSERVED_SOURCES = {"expedia-manual", "rental-screenshot"}
 VISIBLE_LABELS = {
     "automático": ("Transmisión", "Automática"),
     "automática": ("Transmisión", "Automática"),
@@ -116,21 +119,35 @@ def signature(parts):
 def normalize(capture):
     search_text = capture["search_text"]
     search = fields(search_text, SEARCH_FIELDS)
+    review = capture.get("review", {})
+    if review:
+        reviewed_search = {key: review[key] for key in ("currency", "pickup_location", "dropoff_location")
+                           if review.get(key)}
+        for key in ("pickup", "dropoff"):
+            if review.get(key):
+                try:
+                    reviewed_search[key] = local_time(review[key], review.get("timezone"))
+                except (ValueError, TypeError, ZoneInfoNotFoundError) as exc:
+                    raise ValueError("Revisa la fecha, la hora y la zona del alquiler.") from exc
+        search.update({key: field(key, [(value, value)]) for key, value in reviewed_search.items()})
     values = {key: record["value"] for key, record in search.items()}
     required = ("pickup", "dropoff", "pickup_location", "dropoff_location", "currency")
-    context = [values[key] or "" for key in ("driver_age", "point_of_sale")] if capture["source"] == "expedia-manual" else []
+    context = [values[key] or "" for key in ("driver_age", "point_of_sale")] if capture["source"] in OBSERVED_SOURCES else []
     # Incomplete searches can be stored, but must never deduplicate across captures.
     complete = all(values[key] for key in required)
     search_key = signature([capture["source"], *(values[key] for key in required), *context]) if complete else capture["capture_id"]
-    return {
-        "search": search,
-        "search_key": search_key,
-        "offers": [
-            {"id": signature([search_key, text]), "fields": fields(text, OFFER_FIELDS),
-             "visible_text": text}
-            for text in capture["offers"]
-        ],
-    }
+    offers = []
+    for text in capture["offers"]:
+        offer = fields(text, OFFER_FIELDS)
+        corrections = {key: review[key] for key in ("provider", "vehicle") if review.get(key)}
+        if review.get("total") and values["currency"]:
+            corrections["total"] = f'{review["total"]} {values["currency"]}'
+        offer.update({key: field(key, [(value, value)]) for key, value in corrections.items()})
+        identity = [search_key, text]
+        if corrections:
+            identity.extend(f"{key}={value}" for key, value in sorted(corrections.items()))
+        offers.append({"id": signature(identity), "fields": offer, "visible_text": text})
+    return {"search": search, "search_key": search_key, "offers": offers}
 
 
 def normalize_vehicle(capture):
@@ -211,7 +228,7 @@ def comparison_row(item):
             reasons.append("duration")
     else:
         seconds = 0
-    if item["source"] == "expedia-manual":
+    if item["source"] in OBSERVED_SOURCES:
         for key in ("driver_age", "point_of_sale"):
             if not search.get(key):
                 reasons.append(key)
@@ -233,7 +250,7 @@ def comparison_row(item):
     end = datetime.fromisoformat(search["dropoff"])
     key = (item["source"], currency, search["pickup"], end.time(), search["pickup_location"],
            search["dropoff_location"], *(details[key].casefold() for key in conditions))
-    if item["source"] == "expedia-manual":
+    if item["source"] in OBSERVED_SOURCES:
         key += (search.get("driver_age"), search.get("point_of_sale"),
                 *((details[key] or "").casefold() for key in COMPARABLE_EXTRAS))
     return row, key

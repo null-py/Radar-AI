@@ -1,12 +1,16 @@
 """Local FastAPI service for visible vehicle and rental demo captures."""
 
+import csv
 import json
 import os
 import sqlite3
 from contextlib import asynccontextmanager, closing, contextmanager
+from datetime import date
 from pathlib import Path
+from threading import Lock
 from typing import Annotated, Literal
 from uuid import UUID
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from fastapi import FastAPI, Header, HTTPException, Query, Request
 from fastapi.responses import HTMLResponse
@@ -14,9 +18,16 @@ from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, TypeAdapter, V
 from starlette.concurrency import run_in_threadpool
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
+from . import community_search
 from .dom_comparison import build_analysis, normalize, normalize_vehicle
 from .dom_demo import demo_page
 from .dom_handoff import DEFAULT_DB
+from .ocr_import import MAX_IMAGE, OCRUnavailable, recognize
+from .rapid_panel import RapidPanel, configured
+from .web_scraper_csv import (
+    MAX_BYTES as MAX_CSV_BYTES, archive_folder, read_receipt, recent_folders, recent_receipts,
+    register_body, top_offers,
+)
 
 DEMO_URL = "http://127.0.0.1:8766/radar-demo"
 MAX_BODY = 2_000_000
@@ -44,6 +55,16 @@ class ExpediaManualCapture(RentalDemoCapture):
     offers: list[Annotated[str, Field(min_length=1, max_length=12000)]] = Field(min_length=1, max_length=100)
 
 
+class ScreenshotCapture(ExpediaManualCapture):
+    source: Literal["rental-screenshot"]
+    source_url: None = None
+    search_text: str = Field("", max_length=4000)
+    image_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    review: dict[Literal["pickup", "dropoff", "timezone", "pickup_location", "dropoff_location",
+                         "currency", "total", "provider", "vehicle"],
+                 Annotated[str, Field(max_length=200)]] = Field(default_factory=dict)
+
+
 class VehicleText(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
@@ -61,8 +82,50 @@ class VehicleCapture(CaptureMetadata):
     vehicle: VehicleText
 
 
+class RapidSearch(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    mode: Literal["single", "periods"]
+    pickup_date: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
+    pickup_time: str = Field(pattern=r"^\d{2}:\d{2}$")
+    dropoff_date: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
+    dropoff_time: str = Field(pattern=r"^\d{2}:\d{2}$")
+    earliest_dropoff_date: str | None = Field(None, pattern=r"^\d{4}-\d{2}-\d{2}$")
+    driver_age: int | None = Field(None, strict=True, ge=1, le=120)
+    country_code: str = Field(pattern=r"^[a-zA-Z]{2}$")
+
+
+class CommunitySearchRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    airport: str = Field(pattern=r"^[A-Z]{3}$")
+    pickup_date: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
+    dropoff_date: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
+    pickup_time: str = Field(pattern=r"^\d{2}:\d{2}$")
+    dropoff_time: str = Field(pattern=r"^\d{2}:\d{2}$")
+    currency: str = Field(pattern=r"^[A-Z]{3}$")
+    market: str | None = Field(None, pattern=r"^[A-Z]{2}$")
+    timezone: str | None = Field(None, max_length=70)
+    driver_age: int | None = Field(None, strict=True, ge=1, le=120)
+
+
+class CsvFolderFile(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    original: str = Field(min_length=1, max_length=500)
+    archivo: str | None = Field(None, pattern=r"^alquiler-\d{4}-\d{2}-\d{2}-a-\d{4}-\d{2}-\d{2}-[0-9a-f]{16}\.csv$")
+    error: str = Field("", max_length=500)
+
+
+class CsvFolderRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    nombre: str = Field(min_length=1, max_length=255)
+    archivos: list[CsvFolderFile] = Field(min_length=1, max_length=500)
+
+
 VISIBLE_CAPTURE = TypeAdapter(Annotated[
-    RentalDemoCapture | VehicleCapture | ExpediaManualCapture, Field(discriminator="source"),
+    RentalDemoCapture | VehicleCapture | ExpediaManualCapture | ScreenshotCapture, Field(discriminator="source"),
 ])
 
 
@@ -122,14 +185,19 @@ def summarize(session_id, closed, captures):
     }
 
 
+async def bounded_body(request, limit):
+    body = bytearray()
+    async for part in request.stream():
+        if len(body) + len(part) > limit:
+            raise HTTPException(413, "La captura supera el tamaño permitido.")
+        body.extend(part)
+    return body
+
+
 async def read_capture(request):
     if request.headers.get("content-type", "").split(";", 1)[0].lower() != "application/json":
         raise HTTPException(415, "La captura debe enviarse como JSON.")
-    body = bytearray()
-    async for part in request.stream():
-        if len(body) + len(part) > MAX_BODY:
-            raise HTTPException(413, "La captura supera el tamaño permitido.")
-        body.extend(part)
+    body = await bounded_body(request, MAX_BODY)
     try:
         return VISIBLE_CAPTURE.validate_json(body).model_dump(mode="json")
     except ValidationError as exc:
@@ -162,6 +230,11 @@ def store_capture(path, sid, capture):
 
 def create_app(db_path=None):
     path = Path(db_path or os.environ.get("RADAR_DOM_DB") or DEFAULT_DB)
+    evidence_dir = path.with_suffix(".images")
+    rapid = RapidPanel()
+    community_lock = Lock()
+    community_records = path.parent / "FuentesDeAutos"
+    csv_records = path.parent / "WebScraper" / "CSV"
 
     @asynccontextmanager
     async def lifespan(_app):
@@ -189,9 +262,100 @@ def create_app(db_path=None):
     def health():
         return {"status": "ok"}
 
+    @app.get("/csv-expedia")
+    def csv_receipts(request: Request, x_radar_client: str = Header("")):
+        check_client(request, x_radar_client)
+        return {"archivos": recent_receipts(csv_records), "carpetas": recent_folders(csv_records)}
+
+    @app.post("/csv-expedia/carpetas")
+    def csv_folder(form: CsvFolderRequest, request: Request, x_radar_client: str = Header("")):
+        check_client(request, x_radar_client)
+        try:
+            return archive_folder(csv_records, form.nombre, [file.model_dump() for file in form.archivos])
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+
+    @app.get("/csv-expedia/ofertas")
+    def csv_offers(request: Request, recogida: date, devolucion: date,
+                   archivo: str | None = Query(None, max_length=100), x_radar_client: str = Header("")):
+        check_client(request, x_radar_client)
+        try:
+            return top_offers(csv_records, recogida, devolucion, archivo)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+
+    @app.post("/csv-expedia")
+    async def receive_csv(request: Request, x_radar_client: str = Header(""),
+                          zona: str | None = Query(None, max_length=70)):
+        check_client(request, x_radar_client)
+        if request.headers.get("content-type", "").split(";", 1)[0] != "text/csv":
+            raise HTTPException(415, "Selecciona el CSV original de Web Scraper.")
+        body = await bounded_body(request, MAX_CSV_BYTES)
+        try:
+            zone = ZoneInfo(zona) if zona else None
+            target, created = await run_in_threadpool(register_body, body, csv_records, zone)
+        except ZoneInfoNotFoundError as exc:
+            raise HTTPException(422, "Escribe una zona horaria válida, como Europe/Rome.") from exc
+        except (ValueError, csv.Error) as exc:
+            raise HTTPException(422, str(exc)) from exc
+        return {"archivo": read_receipt(target), "nuevo": created}
+
+    @app.post("/rental-sources/search")
+    def search_rental_sources(form: CommunitySearchRequest, request: Request, x_radar_client: str = Header("")):
+        check_client(request, x_radar_client)
+        try:
+            search = community_search.RentalSearch(**form.model_dump())
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+        if not community_lock.acquire(blocking=False):
+            raise HTTPException(409, "Ya hay una búsqueda en curso.")
+        try:
+            result = community_search.run_search(search)
+            record = community_search.archive(result, community_records)
+        finally:
+            community_lock.release()
+        return {**result, "record": str(record)}
+
+    @app.get("/rapid/status")
+    def rapid_status(request: Request, x_radar_client: str = Header("")):
+        check_client(request, x_radar_client)
+        return {"ready": configured()}
+
+    @app.post("/rapid/jobs", status_code=202)
+    def rapid_start(form: RapidSearch, request: Request, x_radar_client: str = Header("")):
+        check_client(request, x_radar_client)
+        try:
+            return {"job": rapid.start(form.model_dump())}
+        except PermissionError as exc:
+            raise HTTPException(503, str(exc)) from exc
+        except RuntimeError as exc:
+            raise HTTPException(409, str(exc)) from exc
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+
+    @app.get("/rapid/jobs/{job_id}")
+    def rapid_result(job_id: UUID, request: Request, x_radar_client: str = Header("")):
+        check_client(request, x_radar_client)
+        result = rapid.get(job_id.hex)
+        if result is None:
+            raise HTTPException(404, "La consulta ya no está en memoria. Revisa los registros de Radar.")
+        return result
+
     @app.get("/radar-demo", response_class=HTMLResponse)
     def demo(period: Literal["10", "21", "31"] = Query("10")):
         return demo_page(period)
+
+    @app.post("/screenshots/read")
+    async def screenshot_text(request: Request, x_radar_client: str = Header("")):
+        check_client(request, x_radar_client)
+        mime = request.headers.get("content-type")
+        image = await bounded_body(request, MAX_IMAGE)
+        try:
+            return await run_in_threadpool(recognize, image, mime, evidence_dir)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+        except OCRUnavailable as exc:
+            raise HTTPException(503, str(exc)) from exc
 
     @app.get("/sessions/{session_id}")
     def get_session(session_id: UUID, request: Request, x_radar_client: str = Header("")):
@@ -212,7 +376,14 @@ def create_app(db_path=None):
     async def add_capture(session_id: UUID, request: Request, x_radar_client: str = Header("")):
         check_client(request, x_radar_client)
         capture = await read_capture(request)
-        return await run_in_threadpool(store_capture, path, str(session_id), capture)
+        if capture["source"] == "rental-screenshot" and not (
+            evidence_dir / capture["image_sha256"] / "ocr.json"
+        ).is_file():
+            raise HTTPException(422, "La imagen original no está guardada. Vuelve a seleccionarla.")
+        try:
+            return await run_in_threadpool(store_capture, path, str(session_id), capture)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
 
     @app.post("/sessions/{session_id}/finalize")
     def finalize(session_id: UUID, request: Request, x_radar_client: str = Header("")):

@@ -4,7 +4,7 @@ La solicitud separa `source`, `itinerary`, `requirements`, `preferences` y `exec
 
 La fuente es Expedia. `authorized_api` habilita la consulta oficial desde el comando de búsqueda. `reviewed_capture` permite verificar capturas adquiridas y revisadas legítimamente por separado. El código de país corresponde al punto de venta y se requiere antes de consultar la API. USD es la moneda solicitada, con independencia de la moneda del depósito o de cargos condicionales. La edad desconocida permite buscar con un supuesto técnico de 40 años en Rapid. En ese caso el precio se indica como provisional y la tarifa queda pendiente de confirmar.
 
-`requirements` fija transmisión automática, cancelación gratuita, pago al recoger sin prepago obligatorio, disponibilidad y moneda. `preferences` mantiene todas las categorías y proveedores. Las seis arrendadoras de preferencia desempatan el precio total. `vehicle_categories` admite una lista de preferencias informativas sin excluir ni alterar el orden. `execution` permite reducir los máximos de 100 tarifas, 300 segundos y tres errores consecutivos.
+`requirements` fija transmisión automática, cancelación gratuita, pago al recoger sin prepago obligatorio, disponibilidad y moneda. `requirements.passengers` admite un intervalo opcional de plazas con `min` y `max`. Cuando se solicita, una capacidad ausente deja la tarifa pendiente y una capacidad fuera del intervalo la descarta. `preferences` mantiene todas las categorías y proveedores. Las seis arrendadoras de preferencia desempatan el precio total. `vehicle_categories` admite una lista de preferencias informativas sin excluir ni alterar el orden. `execution` permite reducir los máximos de 100 tarifas, 300 segundos y tres errores consecutivos.
 
 ## Captura y evidencia
 

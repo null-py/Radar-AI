@@ -74,6 +74,13 @@ def read_v2(raw, now):
                 for key, value in REQUIREMENTS.items()}
     expected["currency"] = currency
     supplied = block(raw, "requirements")
+    if "passengers" in supplied:
+        bounds = supplied["passengers"]
+        if (not isinstance(bounds, dict) or set(bounds) != {"min", "max"}
+                or any(type(bounds[key]) is not int for key in bounds)
+                or not 1 <= bounds["min"] <= bounds["max"] <= 99):
+            raise ValueError("Indica un intervalo de pasajeros válido")
+        expected["passengers"] = bounds.copy()
     for key in REQUIREMENTS.keys() | {"currency"}:
         default = expected[key]
         if type(supplied.get(key, default)) is not type(default) or supplied.get(key, default) != default:

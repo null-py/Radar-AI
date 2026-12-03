@@ -178,6 +178,15 @@
         "availability": {
           "const": true
         },
+        "passengers": {
+          "type": "object",
+          "properties": {
+            "min": {"type": "integer", "minimum": 1, "maximum": 99},
+            "max": {"type": "integer", "minimum": 1, "maximum": 99}
+          },
+          "required": ["min", "max"],
+          "additionalProperties": false
+        },
         "currency": {
           "type": "string",
           "pattern": "^[A-Z]{3}$"

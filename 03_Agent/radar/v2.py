@@ -37,6 +37,12 @@ def transmission(value):
     return YES if value == "automatic" else UNKNOWN
 
 
+def capacity(value, bounds):
+    if type(value) is not int or value < 1:
+        return UNKNOWN
+    return YES if bounds is None or bounds["min"] <= value <= bounds["max"] else NO
+
+
 def eligible(value, driver_age):
     if age(value) != YES:
         return UNKNOWN
@@ -52,6 +58,7 @@ def eligible(value, driver_age):
 def evaluate_rate(offer, request, now):
     itinerary = request["itinerary"]
     pickup, dropoff, driver = (itinerary[key] for key in ("pickup", "dropoff", "driver_age"))
+    passenger_range = request["requirements"].get("passengers")
     checks = {
         "pickup_location": lambda value: exact(value, pickup.get("airport_code", pickup["name"])),
         "dropoff_location": lambda value: exact(value, dropoff.get("airport_code", dropoff["name"])),
@@ -65,6 +72,10 @@ def evaluate_rate(offer, request, now):
         "availability": availability,
         "category": informational,
         "vehicle_name": informational,
+        "passengers": lambda value: capacity(value, passenger_range),
+        "luggage": lambda value: YES if isinstance(value, dict) and value else UNKNOWN,
+        "doors": lambda value: YES if isinstance(value, dict) and value else UNKNOWN,
+        "restrictions": lambda value: YES if isinstance(value, list) and value else UNKNOWN,
         "deposit": deposit,
         "card": card,
         "age": lambda value: eligible(value, driver),
@@ -95,6 +106,8 @@ def evaluate_rate(offer, request, now):
                 state, reason = UNKNOWN, "Precio provisional. Falta edad para confirmar cargos y elegibilidad"
         result[field] = {"state": state, "reason": reason, "value": clean(value), "evidence": proof}
     states = {result[key]["state"] for key in REQUIRED_FIELDS}
+    if passenger_range is not None:
+        states.add(result["passengers"]["state"])
     if request["execution"].get("require_age_evidence"):
         states.add(result["age"]["state"])
     status = ("DESCARTADA" if NO in states or result["age"]["state"] == NO else

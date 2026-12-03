@@ -64,6 +64,48 @@ La demo usa edad, mercado y precios sintéticos. Para la primera prueba real, ut
 
 El informe guarda los períodos procesados de forma individual y los enlaza desde el resumen. Consulta el [protocolo de aceptación](02_Project_Definition/TEST-OPT-001.md).
 
+Para el barrido de VCE a las 12:30, indica la recogida y la última devolución. Con `--carpeta-csv`, el comando también señala qué períodos ya tienen archivos registrados. La coincidencia usa el aeropuerto y los horarios exactos. El estado del CSV indica recepción del archivo y permite revisar la evidencia disponible para ese período.
+
+```bash
+PYTHONPATH=03_Agent python3 -m radar rango-expedia \
+  --recogida 2026-12-20 --devolucion-hasta 2027-01-20 --hora 12:30 \
+  --carpeta-csv 04_Logs/AGENT_Radar/WebScraper/CSV
+```
+
+Puedes cambiar el inicio del barrido con `--primera-devolucion` o la hora de regreso con `--hora-devolucion`. Para lanzar el barrido autorizado mediante Rapid, usa `--ejecutar` junto con `--edad` y `--pais` reales y con las credenciales de producción configuradas. `--carpeta-csv` corresponde al modo local de revisión.
+
+## Optimización por tramos
+
+Para un viaje aún por comenzar, Radar compara un alquiler continuo con combinaciones de reservas independientes. Opera sobre ofertas y traspasos revisados. Devuelve el total pagadero, el ahorro y los tramos de la mejor ruta. El optimizador de duración y sus métricas siguen disponibles en el comando anterior.
+
+```sh
+PYTHONPATH=03_Agent python3 -m radar optimizar-itinerario 03_Agent/fixtures/itinerario-sintetico.json
+PYTHONPATH=03_Agent python3 -m radar optimizar-itinerario PLAN.json --informe COMPARACION.md
+PYTHONPATH=03_Agent python3 -m radar optimizar-itinerario PLAN.json --carpeta-csv CARPETA
+PYTHONPATH=03_Agent python3 -m radar optimizar-itinerario PLAN.json --carpeta-csv CARPETA \
+  --solicitud-rapid SOLICITUD.json --limite-tramos 10
+```
+
+Usa la [muestra sintética](03_Agent/fixtures/itinerario-sintetico.json) como referencia para preparar el plan. En `trip`, indica inicio, fin, fecha de evaluación (`as_of`), sucursales y moneda. Usa instantes ISO 8601 con desplazamiento. Puedes ajustar el rango de plazas y añadir requisitos en `additional_requirements`, por ejemplo `luggage`. Para una evaluación real, usa `mode: reviewed` con evidencia revisada por separado. Cada oferta identifica su fuente, la hora observada, el plazo gratuito de cancelación y las condiciones confirmadas en `checks`. El precio con impuestos incluidos va en `total`. Declara por separado en `mandatory_extras` los cargos obligatorios pendientes de sumar. Un valor cero requiere confirmación. Los depósitos y franquicias se muestran por separado cuando se conocen.
+
+Cada transición identifica las dos ofertas, su evidencia, los minutos necesarios y el costo real confirmado. Radar comprueba que haya tiempo suficiente para el traspaso y exige cobertura continua. Un solapamiento requiere evidencia de que ambas reservas pueden cumplirse. La cancelación pre-recogida y la devolución anticipada de un alquiler activo se evalúan con condiciones distintas. Añade `vehicle_name` a una oferta para mostrar el modelo anunciado en el informe.
+
+Una **ruta parcialmente encontrada** conserva los tramos observados y propone las recogidas que faltan. Una **ruta encontrada** tiene cotizaciones que cubren las fechas y sigue pendiente de comprobación. Una **ruta verificada** incluye condiciones y traspasos confirmados. El total y el ahorro de la ruta se calculan con ofertas y traspasos verificados. Con `--solicitud-rapid`, Radar consulta automáticamente las continuaciones faltantes, empezando por las de menor subtotal observado. La solicitud v2 debe corresponder al viaje, incluir país de venta y edad del conductor, y usar Rapid autorizado en la misma sucursal. Se incluyen todas las arrendadoras y categorías admitidas por la solicitud. Los traspasos siguen sujetos a revisión. `--limite-tramos` fija el máximo de consultas nuevas de esa ejecución.
+
+La estrategia equilibrada exige por defecto un ahorro de al menos 20 unidades de la moneda del viaje y 10 % del alquiler continuo. Entre las rutas que alcanzan ambos mínimos y cuestan hasta 5 unidades más que la combinación más barata, Radar elige primero por menos minutos de traspaso y luego por menos cambios. Ajusta `minimum_savings`, `minimum_savings_percent` y `savings_tolerance` en el plan. Un ahorro que alcance la mitad del mínimo efectivo puede quedar en **Evaluar**. La evaluación compara solo los tramos aportados. `--carpeta-csv` muestra intervalos diarios recibidos y faltantes en la misma sucursal. La auditoría usa VCE y Europe/Rome de forma predeterminada y admite `--aeropuerto-csv`, `--sucursal-csv` y `--zona-horaria`. Los CSV aportan cotizaciones observadas para revisión.
+
+### Analizar exportaciones de Web Scraper
+
+```sh
+PYTHONPATH=03_Agent python3 -m radar analizar-csv-alquiler CAPTURA.csv --plan PLAN.json
+```
+
+Puedes pasar varios CSV. Cada ejecución crea una carpeta nueva bajo `RADAR-DATA/Analisis` con el CSV original, la normalización, el historial, las sustituciones, el resultado matemático y el informe. `rental_evidence.py` valida y conserva la procedencia. `rental_price_history.py` compara tarifas equivalentes y calcula el costo marginal. `rental_replacement.py` evalúa una sustitución solo con los costos y estados aportados en `sustituciones`. `itinerary_optimizer.py` calcula y selecciona rutas entre ofertas y traspasos revisados.
+
+La [skill del motor de itinerarios](00_Governance/Skills/radar-optimizar-itinerario/SKILL.md) documenta las ecuaciones y cómo reproducir el resultado. El informe incluye el subtotal observado mínimo para cada cantidad de alquileres en una misma captura, con las filas del CSV que sustentan cada tramo.
+
+El plan conserva los tramos verificados en `offers` y `transitions`. Para comparar cotizaciones en el tiempo, incluye `capturado_en` en el CSV o proporciona en `capturas` un mapa del SHA-256 al instante ISO 8601 confirmado. Las exportaciones sin moneda explícita o sin evidencia de disponibilidad quedan como observaciones. El informe distingue el importe anunciado, el promedio diario y el ahorro verificable.
+
 ## UX-001 · Interfaz de alquiler
 
 ```bash

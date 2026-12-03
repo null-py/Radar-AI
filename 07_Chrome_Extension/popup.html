@@ -10,46 +10,82 @@
 <body>
   <header>
     <span class="brand"><i aria-hidden="true"></i> Radar AI</span>
-    <span id="connection">Conectando…</span>
+    <span id="connection" role="status">Conectando…</span>
   </header>
   <main>
-    <h1>Capturas de Radar</h1>
-    <dl class="counts">
-      <div><dt>Búsquedas</dt><dd id="searches">0</dd></div>
-      <div><dt>Ofertas visibles</dt><dd id="offers">0</dd></div>
-      <div id="vehicle-count" hidden><dt>Fichas públicas</dt><dd id="vehicles">0</dd></div>
-    </dl>
-    <ol id="captures" aria-label="Búsquedas enviadas"></ol>
-    <ul id="vehicle-list" aria-label="Fichas públicas enviadas"></ul>
-    <p id="last-capture" class="hint" hidden></p>
-    <div class="actions">
-      <button type="button" id="send" disabled>Enviar página</button>
-      <button type="button" id="finish" disabled>Finalizar recopilación y analizar</button>
-      <button type="button" id="new" hidden>Nueva sesión</button>
-    </div>
-    <details id="expedia-form">
-      <summary>Importar texto de Expedia</summary>
-      <form id="manual-capture">
-        <label for="manual-search">Datos de la búsqueda</label>
-        <textarea id="manual-search" rows="5" maxlength="4000" required></textarea>
-        <label for="manual-offers">Texto de las tarifas</label>
-        <textarea id="manual-offers" rows="7" maxlength="1210000" required></textarea>
-        <p class="hint">Separa las tarifas con una línea que contenga tres guiones (---). Usa solo datos visibles de la búsqueda y del detalle de cada tarifa.</p>
-        <button id="manual-send" type="submit" disabled>Guardar captura manual</button>
+    <section id="expedia-planner" class="planner" aria-labelledby="planner-title" hidden>
+      <h1 id="planner-title">Preparar búsqueda en Expedia</h1>
+      <p class="hint">Venecia Marco Polo (VCE) · 12:30, hora local</p>
+      <form id="planner-form">
+        <div class="dates">
+          <label for="planner-start">Recogida
+            <input id="planner-start" type="date" required>
+          </label>
+          <label for="planner-end">Devolución
+            <input id="planner-end" type="date" required>
+          </label>
+        </div>
+        <details class="planner-options">
+          <summary>Tipo de búsqueda <span id="planner-mode-label">Solo el período</span></summary>
+          <label for="planner-mode">Intervalos que se enviarán
+            <select id="planner-mode" aria-describedby="planner-mode-help">
+              <option value="exacto">Solo el período</option>
+              <option value="cierre-fijo">Primer día y tramos hasta la devolución</option>
+              <option value="tramos">Todos los pares de fechas</option>
+            </select>
+          </label>
+          <p class="hint" id="planner-mode-help"></p>
+        </details>
+        <p id="planner-preview-status" class="hint" role="status"></p>
+        <ol id="planner-preview" class="planner-preview" aria-label="Vista previa de intervalos"></ol>
+        <div class="planner-actions">
+          <button id="planner-copy" type="submit" disabled>Copiar sitemap</button>
+          <button id="planner-download" class="secondary" type="button" disabled>Descargar JSON</button>
+        </div>
+        <p id="planner-status" class="hint" role="status">Cargando configuración de Expedia…</p>
+        <details class="planner-instructions">
+          <summary>Cómo importarlo y qué filtros incluye</summary>
+          <p>En Web Scraper, abre <b>Advanced → Create → Import sitemap</b>, pega el JSON y pulsa <b>Import Sitemap</b>. Abre <b>Scrape</b> para iniciar la captura.</p>
+          <p>Precio total de menor a mayor · Cancelación gratuita · 2–5 pasajeros · Automático.</p>
+          <p>Alamo Rent A Car, Avis, Budget, Dollar Rent A Car, Europcar, Hertz, Sixt y Thrifty Car Rental.</p>
+          <p><b>Load more results</b> repite el clic con 5 segundos de espera.</p>
+        </details>
       </form>
-    </details>
-    <p id="message" role="status" aria-live="polite"></p>
-    <section id="analysis" aria-labelledby="analysis-title" hidden>
-      <h2 id="analysis-title">Análisis de la sesión</h2>
-      <button id="copy-session" type="button">Copiar referencia para el chat</button>
-      <input id="session-reference" aria-label="Referencia para el chat" readonly hidden>
-      <div id="vehicle-analysis"></div>
-      <div id="rankings"></div>
     </section>
-    <nav class="sources" aria-label="Páginas compatibles">
-      <a href="https://www.fueleconomy.gov/feg/noframes/48494.shtml" target="_blank" rel="noreferrer">Abrir ficha pública ↗</a>
-      <a href="http://127.0.0.1:8766/radar-demo" target="_blank" rel="noreferrer">Abrir demo de alquileres ↗</a>
-    </nav>
+    <h2>CSV de Expedia y períodos</h2>
+    <a id="csv-open" href="popup.html?csv=1" target="_blank" rel="noreferrer">Importar CSV o carpeta</a>
+    <form id="csv-form" hidden>
+      <label>Carpeta de CSV de Web Scraper <input id="csv-folder" type="file" webkitdirectory multiple></label>
+      <label>Un solo CSV <input id="csv-file" type="file" accept=".csv,text/csv"></label>
+      <label>Zona horaria para otros destinos <input id="csv-zone" placeholder="Ej. Europe/Madrid" maxlength="70"></label>
+      <button type="submit">Registrar archivo</button>
+    </form>
+    <p id="csv-status" class="hint" role="status"></p>
+    <ul id="csv-errors" aria-label="Archivos pendientes de revisión"></ul>
+
+    <section id="csv-folder-section" aria-labelledby="csv-folders-heading" hidden>
+      <h2 id="csv-folders-heading">Carpetas evaluadas</h2>
+      <div id="csv-folders"></div>
+    </section>
+
+    <section aria-labelledby="offers-heading">
+      <h2 id="offers-heading">Las 10 mejores ofertas visibles</h2>
+      <form id="csv-period">
+        <div class="dates">
+          <label>Recogida <input id="pickup" type="date" required></label>
+          <label>Devolución <input id="dropoff" type="date" required></label>
+        </div>
+        <button type="submit">Consultar CSV</button>
+      </form>
+      <label id="offer-file-label" hidden>Archivo de cotización <select id="offer-file"></select></label>
+      <p id="offer-status" class="hint" role="status"></p>
+      <ol id="csv-offers" aria-label="Ofertas ordenadas por precio total"></ol>
+    </section>
+
+    <details id="csv-panel">
+      <summary>Archivos recibidos</summary>
+      <ul id="csv-receipts" aria-label="Archivos recibidos"></ul>
+    </details>
   </main>
 </body>
 </html>

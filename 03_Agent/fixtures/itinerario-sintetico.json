@@ -1,0 +1,118 @@
+{
+  "mode": "synthetic",
+  "trip": {
+    "start": "2027-01-20T12:30:00+01:00",
+    "end": "2027-01-30T12:30:00+01:00",
+    "as_of": "2026-12-01T13:30:00-04:00",
+    "pickup": "VCE-terminal",
+    "dropoff": "VCE-terminal",
+    "currency": "USD"
+  },
+  "balanced": {
+    "minimum_savings": "20",
+    "minimum_savings_percent": "10",
+    "savings_tolerance": "5"
+  },
+  "offers": [
+    {
+      "id": "CONTINUO",
+      "start": "2027-01-20T12:30:00+01:00",
+      "end": "2027-01-30T12:30:00+01:00",
+      "pickup": "VCE-terminal",
+      "dropoff": "VCE-terminal",
+      "provider": "Arrendadora de prueba A",
+      "category": "Económico",
+      "seats": 5,
+      "currency": "USD",
+      "total": "500",
+      "mandatory_extras": "0",
+      "checks": {
+        "automatic": true,
+        "available": true,
+        "pay_at_pickup": true,
+        "free_cancellation": true,
+        "mileage": true,
+        "fuel": true,
+        "driver_age": true,
+        "return_terms": true,
+        "pickup_hours": true,
+        "dropoff_hours": true,
+        "mandatory_costs": true
+      },
+      "observed_at": "2026-12-01T13:30:00-04:00",
+      "cancellation_deadline": "2027-01-19T12:30:00+01:00",
+      "source": "TEST-SINTETICO",
+      "vehicle_name": "Compacto automático de prueba"
+    },
+    {
+      "id": "TRAMO-1",
+      "start": "2027-01-20T12:30:00+01:00",
+      "end": "2027-01-25T12:30:00+01:00",
+      "pickup": "VCE-terminal",
+      "dropoff": "VCE-terminal",
+      "provider": "Arrendadora de prueba A",
+      "category": "Económico",
+      "seats": 5,
+      "currency": "USD",
+      "total": "200",
+      "mandatory_extras": "0",
+      "checks": {
+        "automatic": true,
+        "available": true,
+        "pay_at_pickup": true,
+        "free_cancellation": true,
+        "mileage": true,
+        "fuel": true,
+        "driver_age": true,
+        "return_terms": true,
+        "pickup_hours": true,
+        "dropoff_hours": true,
+        "mandatory_costs": true
+      },
+      "observed_at": "2026-12-01T13:30:00-04:00",
+      "cancellation_deadline": "2027-01-19T12:30:00+01:00",
+      "source": "TEST-SINTETICO",
+      "vehicle_name": "Económico automático de prueba"
+    },
+    {
+      "id": "TRAMO-2",
+      "start": "2027-01-25T12:30:00+01:00",
+      "end": "2027-01-30T12:30:00+01:00",
+      "pickup": "VCE-terminal",
+      "dropoff": "VCE-terminal",
+      "provider": "Arrendadora de prueba B",
+      "category": "Económico",
+      "seats": 5,
+      "currency": "USD",
+      "total": "100",
+      "mandatory_extras": "0",
+      "checks": {
+        "automatic": true,
+        "available": true,
+        "pay_at_pickup": true,
+        "free_cancellation": true,
+        "mileage": true,
+        "fuel": true,
+        "driver_age": true,
+        "return_terms": true,
+        "pickup_hours": true,
+        "dropoff_hours": true,
+        "mandatory_costs": true
+      },
+      "observed_at": "2026-12-01T13:30:00-04:00",
+      "cancellation_deadline": "2027-01-24T12:30:00+01:00",
+      "source": "TEST-SINTETICO",
+      "vehicle_name": "Compacto automático de prueba"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "TRAMO-1",
+      "to": "TRAMO-2",
+      "feasible": true,
+      "minutes": 0,
+      "cost": "0",
+      "source": "TEST-SINTETICO"
+    }
+  ]
+}

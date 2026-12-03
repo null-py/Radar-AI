@@ -163,7 +163,9 @@ def run_optimization(plan, provider_factory, archive_record, *, demo=False,
             verified.extend((combination, offer) for offer in record["offers"]
                             if offer["status"] == "VERIFICADA")
     finished = utc_now()
-    comparable = [(combination, offer) for combination, offer in verified if still_current(offer, finished)]
+    passenger_filter = "passengers" in plan["request"]["requirements"]
+    comparable = [(combination, offer) for combination, offer in verified
+                  if still_current(offer, finished, passenger_filter=passenger_filter)]
     run["excluded_after_expiry"] = len(verified) - len(comparable)
     if run["excluded_after_expiry"] and run["status"] == "completed":
         run["status"] = "partial"
@@ -181,12 +183,14 @@ def run_optimization(plan, provider_factory, archive_record, *, demo=False,
     return run
 
 
-def still_current(offer, now):
+def still_current(offer, now, *, passenger_filter=False):
     from .v2 import REQUIRED_FIELDS
 
     cancellation = offer["checks"]["cancellation"]["value"]
-    evidence_dates = (instant(offer["checks"][key]["evidence"]["observed_at"])
-                      for key in REQUIRED_FIELDS | {"age"})
+    fields = REQUIRED_FIELDS | {"age"}
+    if passenger_filter:
+        fields.add("passengers")
+    evidence_dates = (instant(offer["checks"][key]["evidence"]["observed_at"]) for key in fields)
     return (now < instant(cancellation["deadline"])
             and all(0 <= (now - seen).total_seconds() <= MAX_AGE for seen in evidence_dates))
 
@@ -204,6 +208,8 @@ def compare_values(verified, needed_days=None):
             "dropoff": combination["request"]["itinerary"]["dropoff"]["date_time"],
             "provider": offer["provider"], "priority": offer["priority"], "currency": price["currency"],
             "category": category["value"], "vehicle_code": vehicle_code if isinstance(vehicle_code, str) else None,
+            "vehicle_name": offer["checks"]["vehicle_name"]["value"],
+            "passengers": offer["checks"]["passengers"]["value"],
             "deposit": offer["checks"]["deposit"]["value"], "local_charges": offer["checks"]["local_charges"]["value"],
             "mandatory_fees": offer["checks"]["mandatory_fees"]["value"],
             "cancellation_deadline": offer["checks"]["cancellation"]["value"]["deadline"],

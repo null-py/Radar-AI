@@ -23,7 +23,7 @@ AIRPORTS = {"VCE": {"name": "Venice Marco Polo Airport", "airport_code": "VCE",
                     "location_id": "4539222", "timezone": "Europe/Rome"}}
 
 
-def form_request(form):
+def form_request(form, *, require_country=True):
     if not isinstance(form, dict):
         raise ValueError("Completa el formulario de búsqueda.")
     request = read_json(FIXTURES / "test-opt-001.json")
@@ -46,8 +46,9 @@ def form_request(form):
         request["itinerary"][key] = {**endpoint, "date_time": first.isoformat()}
     request["itinerary"]["driver_age"] = form.get("driver_age")
     request["optimization"]["needed_days"] = form.get("needed_days")
-    request["source"]["country_code"] = form.get("country_code")
-    if not isinstance(form.get("country_code"), str) or not re.fullmatch(r"[A-Z]{2}", form["country_code"]):
+    country = form.get("country_code")
+    request["source"]["country_code"] = country
+    if (require_country or country is not None) and (not isinstance(country, str) or not re.fullmatch(r"[A-Z]{2}", country)):
         raise ValueError("Indica el país desde el que buscas.")
     category = form.get("category", "any")
     if category not in ("any", "compact", "economy", "suv"):

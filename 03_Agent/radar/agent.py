@@ -24,7 +24,8 @@ def skill_versions(*, v2=False):
     for path in sorted((ROOT / "00_Governance" / "Skills").glob("*/SKILL.md")):
         if not v2 and path.parent.name in {
             "expedia-adapter", "evidence-integrity", "provider-priority", "radar-buscar-expedia",
-            "radar-calcular-alquiler",
+            "radar-calcular-alquiler", "radar-configurar-web-scraper",
+            "radar-optimizar-itinerario",
         }:
             continue
         header = path.read_text(encoding="utf-8").split("---", 2)[1]
