@@ -1,5 +1,6 @@
 import { initCsvReceipts } from "./csv_receipts.js";
 import { initExpediaPlanner } from "./expedia_planner.js";
+import { setupPopup } from "./popup_ui.js";
 
 async function request(path, method = "GET", data) {
   const headers = { "X-Radar-Client": "chrome-extension" };
@@ -21,5 +22,7 @@ async function request(path, method = "GET", data) {
 }
 
 const importView = new URLSearchParams(location.search).has("csv");
-if (!importView) initExpediaPlanner();
-initCsvReceipts(request, importView);
+setupPopup(importView ? "csv" : "plan");
+
+initExpediaPlanner();
+initCsvReceipts(request);

@@ -1,3 +1,5 @@
+import { activateTab, icon, setupAccordion, toast } from "./popup_ui.js";
+
 const endpoint = "/csv-expedia";
 const localDate = new Intl.DateTimeFormat("es-DO", { dateStyle: "long", timeZone: "UTC" });
 
@@ -24,78 +26,284 @@ function describe(record) {
     "Se conservaron los precios y las filas del CSV original.";
 }
 
-function offerItem(offer) {
+function periodLabel(record) {
+  const zone = record.zona_horaria_alquiler;
+  return `${dateAt(record.recogida, zone)} → ${dateAt(record.devolucion, zone)} · ${zone}`;
+}
+
+function normalizeOffer(offer) {
+  const name = offer.modelo || offer.categoria || "Vehículo sin modelo indicado";
+  const similar = /\s+(?:o similar|or similar)$/i;
+  return {
+    model: name.replace(similar, ""),
+    similar: similar.test(name),
+    provider: (offer.arrendadora ?? "").replace(/^arrendadora\s+/i, ""),
+    price: Number(offer.total),
+    currency: offer.moneda,
+    tags: [offer.modelo && offer.categoria, offer.transmision,
+      offer.plazas && `${offer.plazas} ${offer.plazas === "1" ? "pasajero" : "pasajeros"}`,
+      offer.pago, offer.cancelacion].filter(Boolean),
+  };
+}
+
+function offerRow(offer, rank, isBest) {
   const item = document.createElement("li");
-  const title = document.createElement("strong");
-  const total = document.createElement("strong");
-  const conditions = document.createElement("p");
-  title.textContent = offer.modelo || offer.categoria || "Vehículo sin modelo indicado";
-  const digits = new Intl.NumberFormat("es-DO", { maximumFractionDigits: 2 }).format(Number(offer.total));
-  total.className = "total";
-  total.textContent = offer.moneda === "$" ? `$${digits}` : `${offer.moneda} ${digits}`;
-  conditions.textContent = [offer.arrendadora, offer.modelo && offer.categoria, offer.transmision,
-    offer.pago, offer.cancelacion].filter(Boolean).join(" · ");
-  item.append(title, total, conditions);
+  item.className = "offer";
+
+  const position = document.createElement("span");
+  position.className = "offer-rank";
+  position.textContent = String(rank).padStart(2, "0");
+
+  const main = document.createElement("div");
+  main.className = "offer-main";
+
+  const top = document.createElement("div");
+  top.className = "offer-top";
+
+  const title = document.createElement("h3");
+  title.className = "offer-title";
+  title.textContent = offer.model;
+  if (offer.similar) {
+    const similar = document.createElement("span");
+    similar.className = "offer-similar";
+    similar.textContent = " o similar";
+    title.append(similar);
+  }
+  top.append(title);
+
+  if (isBest) {
+    const best = document.createElement("span");
+    best.className = "badge badge-success best-badge";
+    best.textContent = "Mejor precio";
+    top.append(best);
+  }
+
+  const price = document.createElement("span");
+  price.className = "offer-price";
+  const digits = new Intl.NumberFormat("es-DO", { maximumFractionDigits: 2 }).format(offer.price);
+  price.textContent = offer.currency === "$" ? `$${digits}` : `${offer.currency} ${digits}`;
+  top.append(price);
+
+  const provider = document.createElement("p");
+  provider.className = "offer-provider";
+  provider.textContent = offer.provider ? `Arrendadora ${offer.provider}` : "";
+  provider.hidden = !offer.provider;
+
+  const tags = document.createElement("ul");
+  tags.className = "tag-list";
+  offer.tags.forEach((tag) => {
+    const chip = document.createElement("li");
+    chip.textContent = tag;
+    tags.append(chip);
+  });
+
+  main.append(top, provider, tags);
+  item.append(position, main);
   return item;
 }
 
-export function initCsvReceipts(request, importView) {
-  const panel = document.getElementById("csv-panel");
-  const form = document.getElementById("csv-form");
-  const picker = document.getElementById("csv-file");
-  const folderPicker = document.getElementById("csv-folder");
-  const zone = document.getElementById("csv-zone");
-  const status = document.getElementById("csv-status");
-  const list = document.getElementById("csv-receipts");
-  const folders = document.getElementById("csv-folders");
-  const folderSection = document.getElementById("csv-folder-section");
-  const errors = document.getElementById("csv-errors");
-  const submit = form.querySelector("button");
-  const periodForm = document.getElementById("csv-period");
-  const pickup = document.getElementById("pickup");
-  const dropoff = document.getElementById("dropoff");
-  const selector = document.getElementById("offer-file");
-  const selectorLabel = document.getElementById("offer-file-label");
-  const offerStatus = document.getElementById("offer-status");
-  const ranking = document.getElementById("csv-offers");
-  const connection = document.getElementById("connection");
+export function initCsvReceipts(request) {
+  const byId = id => document.getElementById(id);
+  const panel = byId("csv-panel");
+  const form = byId("csv-form");
+  const picker = byId("csv-file");
+  const folderPicker = byId("csv-folder");
+  const zone = byId("csv-zone");
+  const status = byId("csv-status");
+  const list = byId("csv-receipts");
+  const folders = byId("csv-folders");
+  const folderSection = byId("csv-folder-section");
+  const errors = byId("csv-errors");
+  const submit = byId("csv-submit");
+  const submitLabel = byId("csv-submit-label");
+  const periodForm = byId("csv-period");
+  const pickup = byId("pickup");
+  const dropoff = byId("dropoff");
+  const selector = byId("offer-file");
+  const selectorLabel = byId("offer-file-label");
+  const offerStatus = byId("offer-status");
+  const ranking = byId("csv-offers");
+  const connection = byId("connection");
+  const search = byId("offers-search");
+  const sort = byId("offers-sort");
+  const warning = byId("currency-warning");
+  const count = byId("offers-count");
+  const empty = byId("offers-empty");
+  const sourceSummary = byId("source-summary");
+  const sourcePeriod = byId("source-period");
+  const sourceZone = byId("source-zone");
+  const sourceFile = byId("source-file");
+  const sourceCurrency = byId("source-currency");
   let queryId = 0;
+  let selection;
+  let offers = [];
+
+  function setConnection(connected) {
+    connection.textContent = connected ? "Conectado" : "Sin conexión";
+    byId("connection-pill").classList.toggle("is-offline", !connected);
+  }
+
+  function setStatus(message, kind = "") {
+    status.textContent = message;
+    status.classList.toggle("is-success", kind === "success");
+    status.classList.toggle("is-error", kind === "error");
+  }
+
+  function renderOffers() {
+    const term = search.value.trim().toLocaleLowerCase("es");
+    const order = sort.value;
+    const minPrice = Math.min(...offers.map(offer => offer.price));
+    const filtered = offers.filter(offer => [offer.model, offer.provider, ...offer.tags]
+      .join(" ").toLocaleLowerCase("es").includes(term));
+    filtered.sort((left, right) => {
+      if (order === "price-desc") return right.price - left.price;
+      if (order === "model") return left.model.localeCompare(right.model, "es");
+      if (order === "provider") {
+        return left.provider.localeCompare(right.provider, "es") || left.price - right.price;
+      }
+      return left.price - right.price;
+    });
+    ranking.replaceChildren(...filtered.map((offer, index) =>
+      offerRow(offer, index + 1, offer.price === minPrice)));
+    ranking.hidden = filtered.length === 0;
+    empty.hidden = !offers.length || filtered.length > 0;
+    count.textContent = term && offers.length
+      ? `${filtered.length} ${filtered.length === 1 ? "resultado" : "resultados"}`
+      : selection ? `${offers.length} de ${selection.ofertas_visibles}` : "0";
+    byId("offers-tab-count").textContent = offers.length;
+    if (offers.length) {
+      offerStatus.textContent = term
+        ? `${filtered.length} de ${offers.length} ofertas visibles · Precios observados.`
+        : `${offers.length} de ${selection.ofertas_visibles} ofertas con total · Precios observados.`;
+    }
+  }
+
+  function updateSource() {
+    const zoneName = selection?.zona_horaria_alquiler;
+    const currency = offers[0]?.currency;
+    sourceSummary.textContent = sourceZone.textContent = zoneName ?? "—";
+    sourcePeriod.textContent = selection
+      ? `${dateAt(selection.recogida, zoneName)} → ${dateAt(selection.devolucion, zoneName)}`
+      : "—";
+    sourceFile.textContent = selection?.archivo ?? "—";
+    sourceCurrency.textContent = currency === "$" ? "$ por confirmar" : currency ?? "—";
+    warning.hidden = currency !== "$";
+    renderOffers();
+  }
+
+  search.addEventListener("input", renderOffers);
+  sort.addEventListener("change", renderOffers);
 
   function renderFolders(records, highlighted) {
+    const openFolders = new Set([...folders.children].filter(acc => acc.open).map(acc => acc.dataset.folder));
     folderSection.hidden = records.length === 0;
-    folders.replaceChildren(...records.map(folder => {
-      const group = document.createElement("details");
-      const heading = document.createElement("summary");
-      const archive = document.createElement("p");
-      const files = document.createElement("ul");
-      group.open = folder.carpeta === highlighted;
-      heading.textContent = `${folder.nombre_original} · ${dateRange(folder.desde, folder.hasta)} · ${folder.validos}/${folder.archivos.length} CSV`;
-      archive.className = "hint";
-      archive.textContent = folder.carpeta;
-      for (const record of folder.archivos) {
+    byId("folders-count").textContent = records.length;
+    byId("csv-tab-count").textContent = records.length;
+    folders.replaceChildren();
+
+    records.forEach((folder, folderIndex) => {
+      const acc = document.createElement("div");
+      acc.className = "acc folder-acc";
+      acc.dataset.folder = folder.carpeta;
+
+      const head = document.createElement("button");
+      head.type = "button";
+      head.className = "acc-head folder-head";
+      head.id = `folder-head-${folderIndex}`;
+      head.setAttribute("aria-expanded", "false");
+      head.setAttribute("aria-controls", `folder-body-${folderIndex}`);
+
+      const folderIcon = document.createElement("span");
+      folderIcon.className = "folder-icon";
+      folderIcon.append(icon("i-folder"));
+
+      const main = document.createElement("span");
+      main.className = "folder-main";
+
+      const name = document.createElement("span");
+      name.className = "folder-name";
+      name.textContent = folder.nombre_original;
+      name.title = folder.nombre_original;
+
+      const meta = document.createElement("span");
+      meta.className = "folder-meta";
+      meta.textContent = `${dateRange(folder.desde, folder.hasta)} · ${folder.validos}/${folder.archivos.length} búsquedas`;
+
+      main.append(name, meta);
+
+      const badge = document.createElement("span");
+      badge.className = `badge ${folder.validos === folder.archivos.length ? "badge-success" : "badge-warning"}`;
+      badge.textContent = `${folder.validos}/${folder.archivos.length}`;
+
+      const chevron = icon("i-chevron", "icon chev");
+
+      head.append(folderIcon, main, badge, chevron);
+
+      const body = document.createElement("div");
+      body.className = "acc-body";
+      body.id = `folder-body-${folderIndex}`;
+      body.setAttribute("role", "region");
+      body.setAttribute("aria-labelledby", head.id);
+
+      const inner = document.createElement("div");
+      inner.className = "acc-inner";
+
+      const content = document.createElement("div");
+      content.className = "acc-content";
+
+      const fileList = document.createElement("ul");
+      fileList.className = "file-list";
+
+      const files = [...folder.archivos].sort((left, right) =>
+        (left.recogida ?? "").localeCompare(right.recogida ?? "") ||
+        (left.devolucion ?? "").localeCompare(right.devolucion ?? ""));
+      for (const file of files) {
         const row = document.createElement("li");
-        const filename = document.createElement("strong");
-        const detail = document.createElement("p");
-        filename.textContent = record.original;
-        detail.textContent = record.archivo
-          ? `${dateRange(record.recogida, record.devolucion)} · ${record.ofertas_visibles} ofertas con total`
-          : record.error;
-        row.append(filename, detail);
-        if (record.archivo) {
-          const consult = document.createElement("button");
-          consult.type = "button";
-          consult.textContent = "Ver ofertas de este CSV";
-          consult.addEventListener("click", async () => {
-            await showPeriod(record, record.archivo);
-            periodForm.scrollIntoView({ block: "start" });
+        row.className = "file-row";
+
+        const fileMain = document.createElement("div");
+        fileMain.className = "file-main";
+
+        const fileName = document.createElement("span");
+        fileName.className = "file-name";
+        fileName.textContent = file.original;
+
+        const fileMeta = document.createElement("p");
+        fileMeta.className = "file-meta";
+        fileMeta.textContent = file.archivo
+          ? `${periodLabel(file)} · ${file.ofertas_visibles} ofertas con total`
+          : file.error;
+
+        fileMain.append(fileName, fileMeta);
+
+        row.append(fileMain);
+        if (file.archivo) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "btn btn-small secondary";
+          button.textContent = "Ver ofertas";
+          button.addEventListener("click", () => {
+            activateTab("offers");
+            byId("tab-offers").focus();
+            showPeriod(file, file.archivo);
           });
-          row.append(consult);
+          row.append(button);
         }
-        files.append(row);
+        fileList.append(row);
       }
-      group.append(heading, archive, files);
-      return group;
-    }));
+
+      const archive = document.createElement("p");
+      archive.className = "file-meta";
+      archive.textContent = folder.carpeta;
+      content.append(fileList, archive);
+      inner.append(content);
+      body.append(inner);
+      acc.append(head, body);
+      folders.append(acc);
+
+      setupAccordion(acc);
+      acc.open = folder.carpeta === highlighted || openFolders.has(folder.carpeta);
+    });
   }
 
   async function query(file) {
@@ -104,12 +312,14 @@ export function initCsvReceipts(request, importView) {
     const params = new URLSearchParams({ recogida: pickup.value, devolucion: dropoff.value });
     if (file) params.set("archivo", file);
     offerStatus.textContent = "Consultando archivos registrados…";
-    ranking.replaceChildren();
+    selection = null;
+    offers = [];
+    updateSource();
     selectorLabel.hidden = true;
     try {
       const result = await request(`${endpoint}/ofertas?${params}`);
       if (current !== queryId) return;
-      connection.textContent = "Conectado";
+      setConnection(true);
       const { seleccion, ofertas, archivos } = result;
       if (!seleccion) {
         offerStatus.textContent = "No hay un CSV con esas fechas de recogida y devolución.";
@@ -122,30 +332,28 @@ export function initCsvReceipts(request, importView) {
       }));
       selector.value = seleccion.archivo;
       selectorLabel.hidden = archivos.length < 2;
-      const source = `${seleccion.archivo} · ${seleccion.recogida.slice(11, 16)}–${seleccion.devolucion.slice(11, 16)}`;
-      if (!ofertas.length) {
-        offerStatus.textContent = `${source}. El CSV carece de totales comparables en una sola moneda.`;
-        return;
+      selection = seleccion;
+      offers = ofertas.map(normalizeOffer);
+      updateSource();
+      if (!offers.length) {
+        offerStatus.textContent = "El CSV carece de totales comparables en una sola moneda.";
       }
-      const currencyNote = ofertas[0].moneda === "$" ? " La moneda del símbolo $ está por confirmar." : "";
-      offerStatus.textContent = `${ofertas.length} de ${seleccion.ofertas_visibles} ofertas con total, de menor a mayor. ` +
-        `${source}. Precios observados.${currencyNote}`;
-      ranking.replaceChildren(...ofertas.map(offerItem));
     } catch (error) {
       if (current !== queryId) return;
-      if (!error.status) connection.textContent = "Sin conexión";
+      if (!error.status) setConnection(false);
       offerStatus.textContent = error.status ? error.message : "No se pudo consultar el historial local.";
     }
   }
 
-  async function refresh(received, folder) {
+  async function refresh(highlighted) {
     try {
-      const { archivos, carpetas } = await request(endpoint);
-      connection.textContent = "Conectado";
-      renderFolders(carpetas, folder);
-      const records = received ? [received, ...archivos.filter(record => record.archivo !== received.archivo)] : archivos;
+      const { archivos: records, carpetas } = await request(endpoint);
+      setConnection(true);
+      renderFolders(carpetas, highlighted);
+      byId("receipts-count").textContent = records.length;
       list.replaceChildren(...records.map(record => {
         const item = document.createElement("li");
+        item.className = "receipt";
         const title = document.createElement("strong");
         const body = document.createElement("p");
         title.textContent = record.archivo;
@@ -155,8 +363,8 @@ export function initCsvReceipts(request, importView) {
       }));
       return records;
     } catch {
-      connection.textContent = "Sin conexión";
-      status.textContent = "No se pudieron leer los archivos. Comprueba que Radar local esté conectado.";
+      setConnection(false);
+      setStatus("No se pudieron leer los archivos. Comprueba que Radar local esté conectado.", "error");
       return null;
     }
   }
@@ -177,38 +385,89 @@ export function initCsvReceipts(request, importView) {
 
   refresh().then(records => {
     if (records?.length && !pickup.value && !dropoff.value) return showPeriod(records[0]);
-    if (records?.length === 0) status.textContent = "Importa un CSV para consultar ofertas.";
+    if (records?.length === 0 && !submit.disabled) setStatus("Importa un CSV para consultar ofertas.");
   });
 
-  if (!importView) return;
-  document.body.classList.add("import-workspace");
-  document.getElementById("csv-open").hidden = true;
-  form.hidden = false;
-  panel.open = true;
+  const folderControl = byId("folder-picker");
+  const fileControl = byId("file-picker");
+  const folderText = byId("folder-picker-text");
+  const folderHint = byId("folder-picker-hint");
+  const fileText = byId("file-picker-text");
+  const fileHint = byId("file-picker-hint");
+  const submitIcon = submit.querySelector("use");
+  const currentSource = () => form.querySelector('input[name="csv-source"]:checked').value;
 
+  function updatePicker() {
+    const source = currentSource();
+    folderControl.hidden = source !== "folder";
+    fileControl.hidden = source !== "file";
+    submitLabel.textContent = source === "folder" ? "Registrar carpeta" : "Registrar archivo";
+    submitIcon.setAttribute("href", source === "folder" ? "#i-folder" : "#i-file");
+  }
+
+  function showFolderSelection() {
+    const files = [...folderPicker.files];
+    const label = folderControl.querySelector(".file-picker-label");
+
+    if (!files.length) {
+      folderText.textContent = "Elegir carpeta de CSV";
+      folderHint.textContent = "Todos los CSV y subcarpetas";
+      label?.classList.remove("has-file");
+      return;
+    }
+
+    const root = files[0].webkitRelativePath.split("/")[0] || "Carpeta";
+    folderText.textContent = root;
+    folderHint.textContent = `${files.length} ${files.length === 1 ? "archivo" : "archivos"} seleccionados`;
+    label?.classList.add("has-file");
+  }
+
+  function showFileSelection() {
+    const file = picker.files[0];
+    const label = fileControl.querySelector(".file-picker-label");
+
+    if (!file) {
+      fileText.textContent = "Elegir un CSV";
+      fileHint.textContent = "Hasta 500 archivos por importación";
+      label?.classList.remove("has-file");
+      return;
+    }
+
+    fileText.textContent = file.name;
+    fileHint.textContent = `${Math.max(1, Math.round(file.size / 1024))} KB · CSV de Web Scraper`;
+    label?.classList.add("has-file");
+  }
+
+  form.addEventListener("change", (event) => {
+    if (event.target.name === "csv-source") {
+      updatePicker();
+      setStatus("");
+    }
+  });
   folderPicker.addEventListener("change", () => {
-    if (folderPicker.files.length) picker.value = "";
-    submit.textContent = folderPicker.files.length ? "Registrar carpeta" : "Registrar archivo";
+    showFolderSelection();
+    setStatus("");
   });
   picker.addEventListener("change", () => {
-    if (picker.files.length) folderPicker.value = "";
-    submit.textContent = "Registrar archivo";
+    showFileSelection();
+    setStatus("");
   });
+  updatePicker();
 
   async function importFolder(params) {
     const files = Array.from(folderPicker.files).filter(file => /\.csv$/i.test(file.name));
     if (!files.length) {
-      status.textContent = "La carpeta seleccionada no contiene archivos CSV.";
+      setStatus("La carpeta seleccionada no contiene archivos CSV.", "error");
       return;
     }
     if (files.length > 500) {
-      status.textContent = "Selecciona una carpeta con hasta 500 CSV por importación.";
+      setStatus("Selecciona una carpeta con hasta 500 CSV por importación.", "error");
       return;
     }
     const name = files[0].webkitRelativePath.split("/")[0];
     const entries = [];
     for (const file of files) {
-      status.textContent = `Evaluando CSV ${entries.length + 1} de ${files.length}…`;
+      setStatus(`Evaluando CSV ${entries.length + 1} de ${files.length}…`);
       const original = file.webkitRelativePath.slice(name.length + 1).slice(0, 500);
       try {
         const { archivo } = await request(endpoint + params, "POST", file);
@@ -219,7 +478,7 @@ export function initCsvReceipts(request, importView) {
       }
     }
     if (entries.every(entry => !entry.archivo)) {
-      status.textContent = "Ningún CSV de la carpeta tiene un período válido para registrar.";
+      setStatus("Ningún CSV de la carpeta tiene un período válido para registrar.", "error");
       errors.replaceChildren(...entries.map(entry => {
         const item = document.createElement("li");
         item.textContent = `${entry.original} · ${entry.error}`;
@@ -228,21 +487,25 @@ export function initCsvReceipts(request, importView) {
       return;
     }
     const batch = await request(`${endpoint}/carpetas`, "POST", { nombre: name, archivos: entries });
-    await refresh(null, batch.carpeta);
-    status.textContent = `${dateRange(batch.desde, batch.hasta)} · ${batch.validos} de ${entries.length} CSV registrados.`;
+    await refresh(batch.carpeta);
+    setStatus(`${dateRange(batch.desde, batch.hasta)} · ${batch.validos} de ${entries.length} CSV registrados.`, "success");
+    panel.open = true;
+    toast("Carpeta registrada");
     folderPicker.value = "";
-    submit.textContent = "Registrar archivo";
+    showFolderSelection();
   }
 
   form.addEventListener("submit", async event => {
     event.preventDefault();
-    const file = picker.files[0];
-    if (!file && !folderPicker.files.length) {
-      status.textContent = "Selecciona una carpeta o un CSV.";
+    if (submit.disabled) return;
+    const isFolder = currentSource() === "folder";
+    const file = isFolder ? null : picker.files[0];
+    if (isFolder ? !folderPicker.files.length : !file) {
+      setStatus("Selecciona una carpeta o un CSV.", "error");
       return;
     }
     submit.disabled = true;
-    status.textContent = "Validando período de la cotización…";
+    setStatus("Identificando los períodos de las cotizaciones…");
     const params = zone.value.trim() ? `?${new URLSearchParams({ zona: zone.value.trim() })}` : "";
     errors.replaceChildren();
     try {
@@ -250,12 +513,21 @@ export function initCsvReceipts(request, importView) {
         await importFolder(params);
         return;
       }
-      const result = await request(endpoint + params, "POST", file);
-      status.textContent = result.nuevo ? "Archivo registrado." : "Este archivo ya estaba registrado.";
-      await Promise.all([refresh(result.archivo), showPeriod(result.archivo)]);
+      const batchParams = new URLSearchParams(params);
+      batchParams.set("lote", file.name);
+      const { lote } = await request(`${endpoint}?${batchParams}`, "POST", file);
+      await refresh(lote.carpeta);
+      setStatus(`${dateRange(lote.desde, lote.hasta)} · ${lote.validos} de ${lote.archivos.length} búsquedas registradas.`, "success");
+      panel.open = true;
+      toast("Archivo registrado");
+      if (lote.validos === 1) {
+        const record = lote.archivos.find(entry => entry.archivo);
+        await showPeriod(record, record.archivo);
+      }
       picker.value = "";
+      showFileSelection();
     } catch (error) {
-      status.textContent = error.status ? error.message : "No se pudo conectar con Radar local para registrar el archivo.";
+      setStatus(error.status ? error.message : "No se pudo conectar con Radar local para registrar el archivo.", "error");
     } finally {
       submit.disabled = false;
     }
