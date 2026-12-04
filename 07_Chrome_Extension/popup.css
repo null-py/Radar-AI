@@ -61,6 +61,12 @@
 
 html { background: #ecebe4; }
 
+/* Chrome mide el documento para elegir el tamaño inicial del popup. */
+html.action-popup {
+  width: 420px;
+  height: 600px;
+}
+
 body {
   margin: 0;
   width: 420px;
@@ -1591,7 +1597,7 @@ html.view-tab body[data-tab="offers"] .toast { bottom: 20px; }
 }
 
 @media (max-width: 380px) {
-  body { width: 100%; }
+  html:not(.action-popup) body { width: 100%; }
   .date-range { grid-template-columns: 1fr 1fr; }
   .date-arrow { display: none; }
   .status-pill { display: none; }
